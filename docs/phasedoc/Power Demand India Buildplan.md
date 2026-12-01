@@ -3,7 +3,7 @@ type: doc
 doc_type: reference
 project: "[[Power Demand India]]"
 generated: true
-updated: 2026-12-01T22:56:03
+updated: 2026-12-01T23:07:15
 tags: [phasedoc, buildplan]
 ---
 # Power Demand India Buildplan
@@ -127,8 +127,11 @@ tags: [phasedoc, buildplan]
 
 | | Id | Task | Acceptance test | Component |
 |---|---|---|---|---|
-| ⬜ | P8.1.1 | [human] GitHub repository published | owner approves the account; repo pushed without raw PDFs or the venv; link opens logged out | `publish` |
-| ⬜ | P8.1.2 | [human] 3-minute pitch rehearsed | reports/pitch.md exists; owner delivers it once in under 3:30 | `pitch` |
+| 🟡 | P8.1.1 | [human] GitHub repository published | owner approves the account; repo pushed without raw PDFs or the venv; link opens logged out | `publish` |
+| | | ↳ _evidence 2026-12-01_: gh repo create devanshi-sys/power-demand-india --private --push: commit b70c211 on main, 51 files 4.9 MB; git ls-files has no .venv, .env*, data/raw/cea_peak PDFs or data-world-3d; gh repo view -> PRIVATE; logged-out GET -> 404 (expected for private) | | |
+| | | ↳ _note 2026-12-01_: Owner chose a PRIVATE repo. The acceptance clause 'link opens logged out' is not met and is not loosened: tick it when the owner makes the repo public (gh repo edit --visibility public) and a logged-out GET returns 200. | | |
+| 🟡 | P8.1.2 | [human] 3-minute pitch rehearsed | reports/pitch.md exists; owner delivers it once in under 3:30 | `pitch` |
+| | | ↳ _evidence 2026-12-01_: reports/pitch.md written: 443 spoken words (~3:03 at 145 wpm, ~3:24 at 130 wpm) + Q&A crib; run_all.py --check-only --memo reports/pitch.md -> all 12 numbers match; 29/34 state wins, 5.87% no-weather, 5.61% actual-weather, 243,271/249,856 MW records checked against CSV/parquet. Not yet delivered by the owner. | | |
 | ✅ | P8.1.3 | Betadoc site (SHORT): editorial index.html with real screenshots | betadoc/index.html self-contained (no CDN, inline CSS, light+dark), hero -> problem -> approach -> findings -> feature grid with statuses taken from ticked phasedoc leaves -> demo call-to-action; every number traced to a reports/data CSV; headless browser: 0 console errors at 1280 and 390 px, both themes | `publish` |
 | | | ↳ _evidence 2026-12-01_: betadoc/index.html (SHORT): self-contained, inline CSS/JS, no CDN, system fonts, light+dark (prefers-color-scheme + toggle); hero -> problem -> what was built -> findings -> status table (built/partial/roadmap from ticked leaves: 7 built, 2 partial, 1 roadmap) -> demo CTA; 3 real dashboard screenshots. Every number traced to reports/data CSVs. agent-browser: 0 console errors; 1280 px light and dark viewed; 390 px no horizontal overflow; 3/3 images load. Fixed after viewing: lazy images blank in capture, gallery aspect stretched. | | |
 | 🟡 | P8.1.4 | [human] Betadoc published + live demo exposed | owner approves host and names; site project named explicitly, deployment protection off on the site; live demo reachable behind DEMO_PIN; both URLs open logged out; pre-existing demos still return 200 | `publish` |

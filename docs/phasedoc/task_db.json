@@ -1,7 +1,7 @@
 {
   "_generated": "by plan.py from power-demand.db; do not edit (change state with plan.py)",
   "arc": "Power Demand India",
-  "updated": "2026-12-01T22:56:03",
+  "updated": "2026-12-01T23:07:15",
   "progress": {
     "done": 24,
     "total": 27,
@@ -118,7 +118,7 @@
       "total": 1
     },
     "pitch": {
-      "state": "untouched",
+      "state": "progress",
       "done": 0,
       "total": 1
     },
@@ -820,11 +820,22 @@
       "title": "[human] GitHub repository published",
       "acceptance": "owner approves the account; repo pushed without raw PDFs or the venv; link opens logged out",
       "component": "publish",
-      "status": "open",
-      "updated": "2026-12-01T16:25:20",
+      "status": "part",
+      "updated": "2026-12-01T23:05:53",
       "done_at": null,
       "leaf": true,
-      "notes": []
+      "notes": [
+        {
+          "at": "2026-12-01T23:05:53",
+          "kind": "evidence",
+          "text": "gh repo create devanshi-sys/power-demand-india --private --push: commit b70c211 on main, 51 files 4.9 MB; git ls-files has no .venv, .env*, data/raw/cea_peak PDFs or data-world-3d; gh repo view -> PRIVATE; logged-out GET -> 404 (expected for private)"
+        },
+        {
+          "at": "2026-12-01T23:05:53",
+          "kind": "note",
+          "text": "Owner chose a PRIVATE repo. The acceptance clause 'link opens logged out' is not met and is not loosened: tick it when the owner makes the repo public (gh repo edit --visibility public) and a logged-out GET returns 200."
+        }
+      ]
     },
     {
       "id": "P8.1.2",
@@ -832,11 +843,17 @@
       "title": "[human] 3-minute pitch rehearsed",
       "acceptance": "reports/pitch.md exists; owner delivers it once in under 3:30",
       "component": "pitch",
-      "status": "open",
-      "updated": "2026-12-01T16:25:20",
+      "status": "part",
+      "updated": "2026-12-01T23:07:15",
       "done_at": null,
       "leaf": true,
-      "notes": []
+      "notes": [
+        {
+          "at": "2026-12-01T23:07:15",
+          "kind": "evidence",
+          "text": "reports/pitch.md written: 443 spoken words (~3:03 at 145 wpm, ~3:24 at 130 wpm) + Q&A crib; run_all.py --check-only --memo reports/pitch.md -> all 12 numbers match; 29/34 state wins, 5.87% no-weather, 5.61% actual-weather, 243,271/249,856 MW records checked against CSV/parquet. Not yet delivered by the owner."
+        }
+      ]
     },
     {
       "id": "P8.1.3",
