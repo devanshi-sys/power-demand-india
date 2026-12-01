@@ -1,7 +1,7 @@
 """Rebuild everything from the raw files, then prove the published numbers still match the data.
 
 Steps: parse -> clean -> checks -> mutation test -> features -> weather effect -> forecast -> shortage
-       -> reconcile.
+       -> DuckDB build -> SQL check (SQL answers = pandas answers, and corruptions are caught) -> reconcile.
 Reconcile derives each headline number from reports/data/*.csv and asserts that the memo and the README
 quote exactly that number, and that every occurrence of a key number in its usual phrasing agrees
 (a presence-only check passes a document holding one right and one wrong copy).
@@ -22,7 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "reports" / "data"
 STEPS = ["parse_cea.py", "clean_cea.py", "check_data.py", "mutation_test.py", "build_features.py",
-         "weather_effect.py", "forecast.py", "shortage.py"]
+         "weather_effect.py", "forecast.py", "shortage.py", "build_db.py", "sql_check.py"]
 
 
 def facts() -> list[tuple[str, str]]:

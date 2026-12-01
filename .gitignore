@@ -11,6 +11,10 @@ data/raw/aikosh/
 data/raw/weather/
 *.log
 
+# generated database (rebuild with scripts/build_db.py)
+data/power.duckdb
+data/power.duckdb.wal
+
 # third-party skill, not ours to redistribute
 data-world-3d/
 
