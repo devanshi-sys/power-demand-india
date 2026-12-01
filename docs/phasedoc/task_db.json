@@ -1,0 +1,878 @@
+{
+  "_generated": "by plan.py from power-demand.db; do not edit (change state with plan.py)",
+  "arc": "Power Demand India",
+  "updated": "2026-12-01T22:56:03",
+  "progress": {
+    "done": 24,
+    "total": 27,
+    "percent": 89
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Setup and tracking",
+      "state": "done",
+      "done": 2,
+      "total": 2,
+      "percent": 100
+    },
+    {
+      "id": "P1",
+      "title": "Data acquisition",
+      "state": "done",
+      "done": 3,
+      "total": 3,
+      "percent": 100
+    },
+    {
+      "id": "P2",
+      "title": "Extraction and cleaning",
+      "state": "done",
+      "done": 4,
+      "total": 4,
+      "percent": 100
+    },
+    {
+      "id": "P3",
+      "title": "Data quality",
+      "state": "done",
+      "done": 2,
+      "total": 2,
+      "percent": 100
+    },
+    {
+      "id": "P4",
+      "title": "Features",
+      "state": "done",
+      "done": 2,
+      "total": 2,
+      "percent": 100
+    },
+    {
+      "id": "P5",
+      "title": "Forecasting",
+      "state": "done",
+      "done": 4,
+      "total": 4,
+      "percent": 100
+    },
+    {
+      "id": "P6",
+      "title": "Shortage analysis",
+      "state": "done",
+      "done": 2,
+      "total": 2,
+      "percent": 100
+    },
+    {
+      "id": "P7",
+      "title": "Presentation",
+      "state": "done",
+      "done": 4,
+      "total": 4,
+      "percent": 100
+    },
+    {
+      "id": "P8",
+      "title": "Publish and pitch",
+      "state": "part",
+      "done": 1,
+      "total": 4,
+      "percent": 25
+    }
+  ],
+  "components": {
+    "backtest": {
+      "state": "done",
+      "done": 1,
+      "total": 1
+    },
+    "cleaning": {
+      "state": "done",
+      "done": 3,
+      "total": 3
+    },
+    "dashboard": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "docs": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "features": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "models": {
+      "state": "done",
+      "done": 3,
+      "total": 3
+    },
+    "parsing": {
+      "state": "done",
+      "done": 1,
+      "total": 1
+    },
+    "pitch": {
+      "state": "untouched",
+      "done": 0,
+      "total": 1
+    },
+    "publish": {
+      "state": "progress",
+      "done": 1,
+      "total": 3
+    },
+    "quality": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "shortage": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "sources": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "tracking": {
+      "state": "done",
+      "done": 2,
+      "total": 2
+    },
+    "weather": {
+      "state": "done",
+      "done": 1,
+      "total": 1
+    }
+  },
+  "tasks": [
+    {
+      "id": "P0",
+      "parent": "",
+      "title": "Setup and tracking",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P0.1",
+      "parent": "P0",
+      "title": "Tracking",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P0.1.1",
+      "parent": "P0.1",
+      "title": "Phasedoc cockpit online on :6804 under PM2",
+      "acceptance": "curl http://127.0.0.1:6804/ returns 200 with the title Power Demand India; pm2 shows phasedoc-power-demand online and it is in ~/.pm2/dump.pm2; Port Registry row 6804 online",
+      "component": "tracking",
+      "status": "done",
+      "updated": "2026-12-01T16:26:51",
+      "done_at": "2026-12-01T16:26:51",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:51",
+          "kind": "evidence",
+          "text": "curl :6804 -> 200, page contains 'Power Demand India'; pm2 phasedoc-power-demand online, in dump.pm2 autorestart true; OpenConsole 8/8 unchanged; Port Registry 6804 online"
+        }
+      ]
+    },
+    {
+      "id": "P0.1.2",
+      "parent": "P0.1",
+      "title": "Hub note links the cockpit and arc documents",
+      "acceptance": "10_Projects/Power Demand India/Power Demand India.md Services & Ports lists 6804 and links the Plan of Record, Architecture and Buildplan",
+      "component": "tracking",
+      "status": "done",
+      "updated": "2026-12-01T16:26:51",
+      "done_at": "2026-12-01T16:26:51",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:51",
+          "kind": "evidence",
+          "text": "Power Demand India.md Services & Ports lists 6804 phasedoc-power-demand; Phasedoc section links Plan of Record, Architecture, Buildplan"
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "parent": "",
+      "title": "Data acquisition",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P1.1",
+      "parent": "P1",
+      "title": "Sources",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P1.1.1",
+      "parent": "P1.1",
+      "title": "CEA monthly 'Power Supply Position - Peak' PDFs downloaded",
+      "acceptance": "`D:/whitenoise/ds/.venv/Scripts/python scripts/fetch_cea.py` prints 165/166 files ok, missing Sep-2015 only; every file starts with %PDF- and matches the size listed on the CEA archive page (data/raw/cea_psp_peak_links.csv, 166 rows)",
+      "component": "sources",
+      "status": "done",
+      "updated": "2026-12-01T16:26:51",
+      "done_at": "2026-12-01T16:26:51",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:51",
+          "kind": "evidence",
+          "text": "fetch_cea.py: 165/166 files ok, missing in CEA archive: ['Sep-2015']; cea_psp_peak_links.csv 166 rows; each file %PDF- and within 2 KB / 2% of the listed size"
+        }
+      ]
+    },
+    {
+      "id": "P1.1.2",
+      "parent": "P1.1",
+      "title": "Daily weather for 35 states downloaded",
+      "acceptance": "data/raw/weather_daily.parquet: 267,365 rows, 35 states, 2006-01-01 to 2026-11-30, 0 nulls",
+      "component": "weather",
+      "status": "done",
+      "updated": "2026-12-01T16:26:51",
+      "done_at": "2026-12-01T16:26:51",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:51",
+          "kind": "evidence",
+          "text": "weather_daily.parquet: 267,365 rows, 35 states, 2006-01-01..2026-11-30, 0 nulls"
+        }
+      ]
+    },
+    {
+      "id": "P1.1.3",
+      "parent": "P1.1",
+      "title": "Source log: what was tried, licences, gaps",
+      "acceptance": "README 'Data sources' section lists CEA (chosen), Dataful (paid), AIKOSH (patchy: ~30 months), Grid-India daily (no bulk access), Open-Meteo; licences (GODL, CC BY 4.0) and the Sep-2015 gap stated",
+      "component": "sources",
+      "status": "done",
+      "updated": "2026-12-01T16:31:48",
+      "done_at": "2026-12-01T16:31:48",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:31:48",
+          "kind": "evidence",
+          "text": "README.md 'Data sources' table: CEA (used), Open-Meteo (used), Dataful (paid), AIKOSH (login + ~30 scattered months), Grid-India daily (no bulk/API); licences GODL and CC BY 4.0; Sep-2015 gap stated"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "parent": "",
+      "title": "Extraction and cleaning",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P2.1",
+      "parent": "P2",
+      "title": "Parse",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P2.1.1",
+      "parent": "P2.1",
+      "title": "All 165 PDFs parsed (8-number and April 4-number layouts, wrapped names)",
+      "acceptance": "`D:/whitenoise/ds/.venv/Scripts/python scripts/parse_cea.py` prints 165 PDFs, 7,023 rows, 42-43 rows per file; Delhi and All India present in all 165 months",
+      "component": "parsing",
+      "status": "done",
+      "updated": "2026-12-01T16:26:51",
+      "done_at": "2026-12-01T16:26:51",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:51",
+          "kind": "evidence",
+          "text": "parse_cea.py: 165 PDFs -> 7,023 rows, 42-43 rows per file; Delhi and All India in all 165 months; April 4-number layout (595 rows) and wrapped names handled"
+        }
+      ]
+    },
+    {
+      "id": "P2.1.2",
+      "parent": "P2.1",
+      "title": "Names standardised; entity types assigned",
+      "acceptance": "`D:/whitenoise/ds/.venv/Scripts/python scripts/clean_cea.py`: 42 entities = 35 state_ut + 5 region + 1 national + 1 utility (DVC); no duplicate (entity, month)",
+      "component": "cleaning",
+      "status": "done",
+      "updated": "2026-12-01T16:26:52",
+      "done_at": "2026-12-01T16:26:52",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:52",
+          "kind": "evidence",
+          "text": "clean_cea.py: 6,911 rows, 42 entities = 35 state_ut + 5 region + 1 national + 1 utility; 0 duplicate entity-months"
+        }
+      ]
+    },
+    {
+      "id": "P2.1.3",
+      "parent": "P2.1",
+      "title": "Shortage recomputed and cross-checked against CEA's printed figure",
+      "acceptance": "shortage_mw = demand - met; |printed gap| equals |shortage| within 1 MW in every row: 0 failures of 6,911",
+      "component": "cleaning",
+      "status": "done",
+      "updated": "2026-12-01T16:26:52",
+      "done_at": "2026-12-01T16:26:52",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:52",
+          "kind": "evidence",
+          "text": "clean_cea.py: printed-gap check failures 0 of 6,911 (|printed| vs demand-met within 1 MW)"
+        }
+      ]
+    },
+    {
+      "id": "P2.1.4",
+      "parent": "P2.1",
+      "title": "Validated against known public facts",
+      "acceptance": "All-India peak 243,271 MW in Sep 2023 and 249,856 MW in May 2024 (reported records: 243.27 GW, ~250 GW)",
+      "component": "cleaning",
+      "status": "done",
+      "updated": "2026-12-01T16:26:52",
+      "done_at": "2026-12-01T16:26:52",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:26:52",
+          "kind": "evidence",
+          "text": "All-India peak demand Sep 2023 = 243,271 MW, May 2024 = 249,856 MW; reported national records 243.27 GW (Sep 2023) and ~250 GW (May 2024)"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "parent": "",
+      "title": "Data quality",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P3.1",
+      "parent": "P3",
+      "title": "Checks",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P3.1.1",
+      "parent": "P3.1",
+      "title": "Automated data-quality checks, each proven able to fail",
+      "acceptance": "scripts/check_data.py: met <= demand, shortage >= 0, no duplicate entity-month, states sum close to All India, every state/UT has all expected months; all PASS; a deliberate mutation makes each check FAIL",
+      "component": "quality",
+      "status": "done",
+      "updated": "2026-12-01T16:31:48",
+      "done_at": "2026-12-01T16:31:48",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:31:48",
+          "kind": "evidence",
+          "text": "scripts/check_data.py: 11/11 checks PASS, exit 0. scripts/mutation_test.py: 11/11 deliberate errors caught, exit 0. Found and fixed: the check script crashed on duplicate rows instead of failing cleanly (All-India lookup now groupby().first())."
+        }
+      ]
+    },
+    {
+      "id": "P3.1.2",
+      "parent": "P3.1",
+      "title": "Gaps and structural breaks documented",
+      "acceptance": "README + guide list: Sep-2015 missing; Andaman & Nicobar 2 missing months (named); Andhra Pradesh includes Telangana before Jun 2014; J&K includes Ladakh; Dadra/Daman summed before Jun 2022",
+      "component": "quality",
+      "status": "done",
+      "updated": "2026-12-01T16:31:48",
+      "done_at": "2026-12-01T16:31:48",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:31:48",
+          "kind": "note",
+          "text": "Scope grew while checking: CEA's Apr-2021 report is wrong at source (All India 117,496 MW vs officially reported 182.37-182.55 GW for April 2021; Apr-2020 133,200 MW vs reported 132.2 GW is fine). Rows kept, flagged source_valid=False, excluded from analysis; a check guards the flag."
+        },
+        {
+          "at": "2026-12-01T16:31:48",
+          "kind": "evidence",
+          "text": "README 'Known gaps and structural breaks' + guide section 7 list: Sep-2015 missing; Apr-2021 invalid at source; Andaman & Nicobar Jun+Jul 2015 missing; Andhra Pradesh incl. Telangana before Jun 2014; J&K incl. Ladakh; Dadra/Daman summed before Jun 2022; sign flip; name fixes. ste_check 0 flags."
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "parent": "",
+      "title": "Features",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P4.1",
+      "parent": "P4",
+      "title": "Weather and calendar features",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P4.1.1",
+      "parent": "P4.1",
+      "title": "Monthly weather features per state joined to demand",
+      "acceptance": "features table: one row per state-month with max temp, mean temp, cooling degree days (base 24 C), rainfall; join loses 0 state-months that have weather",
+      "component": "features",
+      "status": "done",
+      "updated": "2026-12-01T16:36:10",
+      "done_at": "2026-12-01T16:36:10",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:36:10",
+          "kind": "evidence",
+          "text": "build_features.py: 5,756 state-months, 5,591 with weather; only Lakshadweep (no weather city, 165 months) lacks it; 0 state-months lost for states that have weather; 0 months with <28 weather days. Sanity: Delhi June 2024 = 8,656 MW (the reported Delhi record), 46.0 C hottest day, 328 CDD."
+        }
+      ]
+    },
+    {
+      "id": "P4.1.2",
+      "parent": "P4.1",
+      "title": "Weather-demand relationship measured",
+      "acceptance": "per-state correlation of detrended demand with cooling degree days reported; at least the hot northern states show a positive relationship, numbers in the CSV",
+      "component": "features",
+      "status": "done",
+      "updated": "2026-12-01T16:36:10",
+      "done_at": "2026-12-01T16:36:10",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:36:10",
+          "kind": "note",
+          "text": "Interpretation guard: results are labelled by SEASON (summer/winter/weak link), not by cause. Rajasthan and MP peak in December, which matches rabi-irrigation pumping as much as heating; the correlation cannot separate them. pct_per_100cdd left blank where the city's hottest month has <60 CDD (hill cities: slope divided by ~0 gave +710%)."
+        },
+        {
+          "at": "2026-12-01T16:36:10",
+          "kind": "evidence",
+          "text": "weather_effect.py -> reports/data/weather_effect.csv (34 states). Detrended seasonal index vs CDD: Delhi r=0.88 (+18.8% per 100 CDD), West Bengal 0.86, Punjab 0.81 (+26.3%), Haryana 0.81, UP 0.81; 14 of 34 states r>0.5; 20 summer-peaking, 8 winter-peaking (HP, J&K, Rajasthan, MP, NE hills), 6 weak link."
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "parent": "",
+      "title": "Forecasting",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P5.1",
+      "parent": "P5",
+      "title": "Models",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P5.1.1",
+      "parent": "P5.1",
+      "title": "Baseline: seasonal naive (same month last year x growth)",
+      "acceptance": "baseline backtest on Jan 2024 - Oct 2026 gives MAPE per state and overall; stored in reports/data",
+      "component": "models",
+      "status": "done",
+      "updated": "2026-12-01T16:46:23",
+      "done_at": "2026-12-01T16:46:23",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:46:23",
+          "kind": "evidence",
+          "text": "forecast.py baseline (last year x trailing-12-month growth at origin), backtest targets Jan 2024 - Oct 2026, 34 states, 1,156 forecasts per horizon: MAPE 6.11% (h=1), 6.69% (h=6); demand-weighted 6.22% / 6.74%; stored in reports/data/backtest_metrics.csv and backtest_by_state.csv"
+        }
+      ]
+    },
+    {
+      "id": "P5.1.2",
+      "parent": "P5.1",
+      "title": "Model with weather and trend beats the baseline",
+      "acceptance": "rolling-origin backtest (1-month-ahead) on Jan 2024 - Oct 2026: overall MAPE lower than baseline; per-state wins counted",
+      "component": "models",
+      "status": "done",
+      "updated": "2026-12-01T16:46:23",
+      "done_at": "2026-12-01T16:46:23",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:46:23",
+          "kind": "note",
+          "text": "Honest-test design: the model gets TYPICAL weather for the target month (unknown in real forecasting); actual-weather results are reported only as an oracle upper bound. Ablation: most of the gain is the learned growth correction (h6: 6.69 -> 5.87 without weather), weather adds 6.69 -> 5.71 overall (0.16 pts on top); oracle 5.61."
+        },
+        {
+          "at": "2026-12-01T16:46:23",
+          "kind": "evidence",
+          "text": "Rolling-origin backtest (refit at each origin, earlier data only), typical weather: h=1 MAPE 5.56% vs baseline 6.11%; h=6 5.71% vs 6.69%; demand-weighted h6 5.86% vs 6.74%. Model beats baseline in 29 of 34 states at h=6."
+        }
+      ]
+    },
+    {
+      "id": "P5.1.3",
+      "parent": "P5.1",
+      "title": "Prediction intervals with measured coverage",
+      "acceptance": "80% and 95% intervals (conformal or quantile); observed coverage on the backtest reported and within 5 points of nominal, or the gap is stated",
+      "component": "backtest",
+      "status": "done",
+      "updated": "2026-12-01T16:46:23",
+      "done_at": "2026-12-01T16:46:23",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:46:23",
+          "kind": "evidence",
+          "text": "Split conformal on 2019-2023 calibration errors (log scale, pooled). Test coverage (h6, typical): 80% interval 88.4%, 95% interval 98.0%; h1: 86.2% / 97.8%. GAP STATED: 80% intervals over-cover by 6-8 points (too wide), likely because calibration years include the post-COVID rebound; not tuned to look right. Half-widths h6: +/-12.1% (80%), +/-22.4% (95%) in ratio terms."
+        }
+      ]
+    },
+    {
+      "id": "P5.1.4",
+      "parent": "P5.1",
+      "title": "Forecast for the next summer per state",
+      "acceptance": "forecast table for Apr-Jun 2027 with intervals for every state/UT; method and assumptions stated",
+      "component": "models",
+      "status": "done",
+      "updated": "2026-12-01T16:46:23",
+      "done_at": "2026-12-01T16:46:23",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:46:23",
+          "kind": "evidence",
+          "text": "reports/data/forecast_summer_2027.csv: Apr-Jun 2027 for all 35 states/UTs (34 with model under typical and hot = 90th-percentile weather; Lakshadweep baseline only, labelled) with 80/95% intervals; origin Oct 2026; method + assumptions in forecast.py docstring. Median implied growth vs 2026 +4.4%."
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "parent": "",
+      "title": "Shortage analysis",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P6.1",
+      "parent": "P6",
+      "title": "Where demand exceeds supply",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P6.1.1",
+      "parent": "P6.1",
+      "title": "Shortage by state, season and year in MW",
+      "acceptance": "query output: shortage MW and % by state and year; top states named; trend from 2013 to 2026 shown",
+      "component": "shortage",
+      "status": "done",
+      "updated": "2026-12-01T16:51:19",
+      "done_at": "2026-12-01T16:51:19",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:51:19",
+          "kind": "evidence",
+          "text": "shortage.py -> shortage_national_fy.csv, shortage_state_fy.csv, shortage_by_month_of_year.csv, shortage_top_states.csv. All-India avg shortage 4.96% (FY2014) -> 0.03% (FY2025, FY2026) while peak rose 135.9 -> 249.9 GW. UP 11.8% avg (FY14-16) -> 0.18% (FY24-26). Largest recent shortfalls: Maharashtra 3,506 MW, Haryana 1,450 MW (was 260), Bihar 629, UP 620. Shortage spread across the year (no month > 11.2% of the total)."
+        }
+      ]
+    },
+    {
+      "id": "P6.1.2",
+      "parent": "P6.1",
+      "title": "Risk view: forecast demand vs recent peak met",
+      "acceptance": "states whose 2027 summer forecast (upper interval) exceeds their highest peak met so far are listed with the MW gap",
+      "component": "shortage",
+      "status": "done",
+      "updated": "2026-12-01T16:51:19",
+      "done_at": "2026-12-01T16:51:19",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T16:51:19",
+          "kind": "note",
+          "text": "Reframed openly: a forecast above the highest peak ever met is NOT a shortage prediction (demand grows ~4%/yr, so 20 of 35 states 'need a new record' almost by construction; no capacity data). Categories renamed (needs new record / needs record in a hot year / within upper range / below record) and a WATCH LIST added = needs a new record AND worst FY24-26 shortfall >= 1% of peak."
+        },
+        {
+          "at": "2026-12-01T16:51:19",
+          "kind": "evidence",
+          "text": "risk_summer_2027.csv lists all 35 states with MW gaps vs highest peak met (typical, hot-year and upper-80% bound): 20 need a new record, 5 only in a hot year, 7 within upper range, 3 below. Watch list 13: UP +2,144 MW (hot +3,520; recent shortfall 620 MW), Haryana +763 (1,450 MW = 9% shortfall), Maharashtra hot-year +268 (3,506 MW = 10.6%), Bihar, Jharkhand, Uttarakhand, Kerala, Chhattisgarh + small UTs/NE."
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "parent": "",
+      "title": "Presentation",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P7.1",
+      "parent": "P7",
+      "title": "Outputs",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P7.1.1",
+      "parent": "P7.1",
+      "title": "Dashboard under PM2 on :4211",
+      "acceptance": "GET http://127.0.0.1:4211/_stcore/health -> ok; pm2 online and saved; Streamlit AppTest 0 exceptions; browser walk of every page with 0 console errors",
+      "component": "dashboard",
+      "status": "done",
+      "updated": "2026-12-01T17:22:37",
+      "done_at": "2026-12-01T17:22:37",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T17:22:37",
+          "kind": "evidence",
+          "text": "dashboard/app.py, 4 pages (India overview, State explorer, Forecast accuracy, Summer 2027 watch list). pm2 power-demand-dashboard online + saved, /_stcore/health ok after 6 s, child chain pythonw->pythonw, OpenConsole 8/8; Port Registry 4211 online. AppTest 0 exceptions (UP 32,673 MW met Jun 2026, 620 MW worst shortfall; Haryana 1,450 MW). agent-browser walk at 1400x900: 4 tabs screenshotted and viewed, 0 console errors, no truncated metrics. Fixed after viewing: FY2016/FY2022 bars were hidden (11 valid months), forecast band drew stray markers."
+        }
+      ]
+    },
+    {
+      "id": "P7.1.2",
+      "parent": "P7.1",
+      "title": "STE project guide (PDF)",
+      "acceptance": "ste_check.py reports/project_guide_ste.md -> 0 flags; PDF rendered and every page viewed",
+      "component": "docs",
+      "status": "done",
+      "updated": "2026-12-01T17:26:59",
+      "done_at": "2026-12-01T17:26:59",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T17:26:59",
+          "kind": "evidence",
+          "text": "reports/project_guide_ste.md: 18 sections incl. forecasting, shortage and outputs; ste_check 0 flags; make_guide_pdf.py -> 11-page PDF; contact sheet of all 11 pages viewed; pipeline diagram 7/7 stages done"
+        }
+      ]
+    },
+    {
+      "id": "P7.1.3",
+      "parent": "P7.1",
+      "title": "SCQA memo + README with reconciled numbers",
+      "acceptance": "memo and README quote numbers that a run_all reconcile step checks against the CSVs; a deliberate wrong number fails it",
+      "component": "docs",
+      "status": "done",
+      "updated": "2026-12-01T17:29:44",
+      "done_at": "2026-12-01T17:29:44",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T17:26:59",
+          "kind": "evidence",
+          "text": "reports/memo.md (SCQA + implementation matrix) -> memo.pdf 2 pages viewed. run_all.py --check-only: 12/12 numbers match memo + README (exit 0); tampered memo (summary 2,410 vs table 2,144) exit 1; tampered README (84.8%) exit 1. OPEN: full rebuild (run_all.py without --check-only) stopped at weather_effect.py: reports/data/weather_effect.csv is open in the owner's Excel (PermissionError). Steps parse..mutation passed in that run."
+        },
+        {
+          "at": "2026-12-01T17:29:44",
+          "kind": "evidence",
+          "text": "Full rebuild run_all.py exit 0 (after the owner closed Excel): parse 165 PDFs -> 7,023 rows; printed-gap failures 0; 11/11 checks; 11/11 mutations caught; features, weather effect (14 of 34 r>0.5), forecast (29 of 34 beat baseline; 207 rows, 35 states), shortage (20 need record); reconcile 12/12 numbers match memo + README. Tamper tests earlier: memo summary 2,410 vs table 2,144 -> exit 1; README 84.8% -> exit 1."
+        }
+      ]
+    },
+    {
+      "id": "P7.1.4",
+      "parent": "P7.1",
+      "title": "3D dashboard (data-world-3d, energy kit) published on the betadoc site",
+      "acceptance": "scripts/build_world_data.py -> world/power_rows.csv; build_world.py builds world/power-3d.html from world/power.spec.json; smoke_test.mjs prints OK with all 4 slots filled; headless browser: WebGL canvas drawn, 0 console errors, KPIs match the CSV; health colours read the right way (a state above the national shortage shows worse/red); every story and note number traced to world/power_rows.csv or reports/data/risk_summer_2027.csv; https://power-demand-betadoc.vercel.app/power-3d.html returns 200 logged out",
+      "component": "dashboard",
+      "status": "done",
+      "updated": "2026-12-01T22:56:03",
+      "done_at": "2026-12-01T22:56:03",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T22:56:03",
+          "kind": "evidence",
+          "text": "build_world.py: fixtures 8, movers 5, terminals 4, actors 4, health short_pct; patched smoke_test.mjs (pathToFileURL, Windows) -> OK, 35 clickable objects; agent-browser on http://127.0.0.1:4219 and on Vercel: 1 canvas, 0 errors, KPIs 1.2% / 33,197 MW / 4,650 MW / 35; first build had range [3.5,1,0] per skill docs and UP at 3% drew grey; engine reads [lo,mid,hi], fixed to [0,1.23,4.5], UP now red (down-arrow); story 4.33%->0.28%, 20,973->33,197 MW and notes (UP +2,144/+3,520 MW, MH 3,506 MW 10.6%, 13 states) checked against CSVs; Vercel deploy dpl_CAsL5wA4mH22o8LR684txagvxxsj: /power-3d.html 200, /.env.local 404"
+        },
+        {
+          "at": "2026-12-01T22:56:03",
+          "kind": "note",
+          "text": "Two bugs in the third-party data-world-3d skill: spec-schema.md says health.range is [worst, mid, best] but engine.js and build_world.py use ascending [lo, mid, hi]; smoke_test.mjs imports a raw Windows path (ERR_UNSUPPORTED_ESM_URL_SCHEME). Skill files left unchanged; smoke test run from a patched scratch copy. Not checked: phone width, clicking each card by hand (scene auto-orbits)."
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "parent": "",
+      "title": "Publish and pitch",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P8.1",
+      "parent": "P8",
+      "title": "Publish",
+      "acceptance": "",
+      "component": "",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": false,
+      "notes": []
+    },
+    {
+      "id": "P8.1.1",
+      "parent": "P8.1",
+      "title": "[human] GitHub repository published",
+      "acceptance": "owner approves the account; repo pushed without raw PDFs or the venv; link opens logged out",
+      "component": "publish",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": true,
+      "notes": []
+    },
+    {
+      "id": "P8.1.2",
+      "parent": "P8.1",
+      "title": "[human] 3-minute pitch rehearsed",
+      "acceptance": "reports/pitch.md exists; owner delivers it once in under 3:30",
+      "component": "pitch",
+      "status": "open",
+      "updated": "2026-12-01T16:25:20",
+      "done_at": null,
+      "leaf": true,
+      "notes": []
+    },
+    {
+      "id": "P8.1.3",
+      "parent": "P8.1",
+      "title": "Betadoc site (SHORT): editorial index.html with real screenshots",
+      "acceptance": "betadoc/index.html self-contained (no CDN, inline CSS, light+dark), hero -> problem -> approach -> findings -> feature grid with statuses taken from ticked phasedoc leaves -> demo call-to-action; every number traced to a reports/data CSV; headless browser: 0 console errors at 1280 and 390 px, both themes",
+      "component": "publish",
+      "status": "done",
+      "updated": "2026-12-01T17:25:57",
+      "done_at": "2026-12-01T17:25:57",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T17:25:57",
+          "kind": "evidence",
+          "text": "betadoc/index.html (SHORT): self-contained, inline CSS/JS, no CDN, system fonts, light+dark (prefers-color-scheme + toggle); hero -> problem -> what was built -> findings -> status table (built/partial/roadmap from ticked leaves: 7 built, 2 partial, 1 roadmap) -> demo CTA; 3 real dashboard screenshots. Every number traced to reports/data CSVs. agent-browser: 0 console errors; 1280 px light and dark viewed; 390 px no horizontal overflow; 3/3 images load. Fixed after viewing: lazy images blank in capture, gallery aspect stretched."
+        }
+      ]
+    },
+    {
+      "id": "P8.1.4",
+      "parent": "P8.1",
+      "title": "[human] Betadoc published + live demo exposed",
+      "acceptance": "owner approves host and names; site project named explicitly, deployment protection off on the site; live demo reachable behind DEMO_PIN; both URLs open logged out; pre-existing demos still return 200",
+      "component": "publish",
+      "status": "part",
+      "updated": "2026-12-01T17:33:35",
+      "done_at": null,
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T17:33:35",
+          "kind": "evidence",
+          "text": "Owner chose (2026-12-01): site on Vercel as 'power-demand-betadoc' (team FDE, account devanshi-3986), live dashboard stays LOCAL for now (site CTA says 'Live demo on request'). Site live: https://power-demand-betadoc.vercel.app -> 200 logged out (13,673 B = index.html), screenshots 200, .env.local 404 (.vercelignore), production alias public (protection applies to preview URLs only). agent-browser on the live URL: 0 console errors, 3/3 images, 9 built / 1 roadmap, no overflow at 390 px. Pre-existing cg-lab-betadoc.vercel.app still 200. OPEN: live demo exposure (needs GitHub + DEMO_PIN) - owner's later decision."
+        }
+      ]
+    }
+  ]
+}

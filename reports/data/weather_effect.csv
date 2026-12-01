@@ -1,0 +1,35 @@
+entity,months,r_cdd,r_hdd,pct_per_100cdd,peak_season,peak_month,avg_demand_mw
+Delhi,158,0.88,-0.33,18.8,summer (heat),6,6692
+West Bengal,158,0.86,-0.45,16.8,summer (heat),6,11073
+Chandigarh,158,0.85,-0.32,23.8,summer (heat),6,345
+Assam,158,0.82,-0.48,23.4,summer (heat),9,2294
+Uttar Pradesh,158,0.81,-0.41,11.7,summer (heat),7,27034
+Puducherry,158,0.81,,9.6,summer (heat),5,528
+Punjab,158,0.81,-0.54,26.3,summer (heat),7,13564
+Haryana,158,0.81,-0.46,15.0,summer (heat),7,12120
+Tripura,158,0.8,-0.38,18.0,summer (heat),9,325
+Kerala,158,0.77,,20.7,summer (heat),5,5346
+Odisha,158,0.66,-0.13,7.4,summer (heat),9,6953
+Bihar,158,0.64,-0.39,8.5,summer (heat),9,7801
+Tamil Nadu,158,0.6,,5.0,summer (heat),3,19721
+Gujarat,158,0.53,-0.12,3.7,summer (heat),6,26359
+Karnataka,158,0.42,-0.08,11.5,summer (heat),3,17988
+Chhattisgarh,158,0.4,-0.3,3.1,summer (heat),9,6170
+Goa,158,0.4,,6.3,summer (heat),5,815
+Andhra Pradesh,158,0.4,,4.5,summer (heat),3,13489
+Uttarakhand,158,0.37,0.29,5.8,summer (heat),6,2710
+Jharkhand,158,0.34,-0.07,2.8,summer (heat),9,2420
+Maharashtra,158,0.23,,3.3,weak weather link,3,30542
+Arunachal Pradesh,158,0.19,0.07,3.4,weak weather link,9,191
+Meghalaya,158,0.15,0.68,,winter,1,366
+Nagaland,158,0.12,-0.13,,weak weather link,9,192
+Andaman & Nicobar,156,0.08,,1.2,weak weather link,9,68
+Himachal Pradesh,158,-0.05,0.8,,winter,1,2032
+Mizoram,158,-0.18,0.79,,winter,1,157
+Telangana,141,-0.2,-0.05,-3.2,weak weather link,3,16151
+Dadra & Nagar Haveli and Daman & Diu,158,-0.22,0.05,-2.5,weak weather link,9,1392
+Rajasthan,158,-0.34,0.56,-2.8,winter,12,17678
+Jammu & Kashmir and Ladakh,158,-0.37,0.62,-31.1,winter,1,3000
+Manipur,158,-0.47,0.73,,winter,12,264
+Madhya Pradesh,158,-0.5,0.55,-9.2,winter,12,16358
+Sikkim,158,,0.78,,winter,1,109

@@ -1,0 +1,975 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Power Demand India: Project Guide (STE summary)</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; font-size: 10.2pt; line-height: 1.5; }
+h1 { font-size: 20pt; color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 6px; margin: 0 0 4px; }
+h2 { font-size: 13.5pt; color: #1d4ed8; margin: 20px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; break-after: avoid; }
+h3 { font-size: 11pt; color: #0f172a; margin: 14px 0 4px; break-after: avoid; }
+p { margin: 5px 0; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.2pt; }
+tr { break-inside: avoid; }
+th { background: #eff6ff; color: #1e3a8a; text-align: left; padding: 5px 7px; border: 1px solid #cbd5e1; }
+td { padding: 4px 7px; border: 1px solid #e2e8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+td:first-child { font-weight: 600; }
+code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; font-size: 8.8pt; }
+ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 8.4pt; font-weight: 600; }
+.done { background: #dcfce7; color: #166534; } .part { background: #fef9c3; color: #854d0e; } .todo { background: #fee2e2; color: #991b1b; }
+.caution { border-left: 4px solid #d97706; background: #fffbeb; padding: 6px 10px; margin: 8px 0; }
+.flow { display: flex; gap: 3px; margin: 10px 0 12px; break-inside: avoid; }
+.stage { flex: 1; border: 1.5px solid #2563eb; border-radius: 7px; padding: 6px 3px; text-align: center; background: #eff6ff;
+         font-size: 8.2pt; display: flex; flex-direction: column; gap: 2px; }
+.stage b { color: #1e3a8a; } .stage em { color: #475569; font-style: normal; font-size: 7.8pt; }
+.stage.open { border-style: dashed; border-color: #dc2626; background: #fef2f2; } .stage.open b { color: #991b1b; }
+.arrow { align-self: center; color: #2563eb; font-weight: 700; }
+.meta { color: #64748b; font-size: 9pt; }
+</style></head><body><h1>Power Demand India: Project Guide (STE summary)</h1>
+<p class="meta">Date: 1 December 2026. Project folder: <code>D:\whitenoise\ds</code>. Owner: Devanshi. Target roles: data analyst, data scientist, business analyst.</p>
+<h2>1. Purpose of this report</h2>
+<p>This report explains the Power Demand India project in simple words. It gives the objectives, the data sources, the cleaning decisions, the pipeline, the workflow, the tracking and the main terms. The report gives only facts that we examined.</p>
+<h2>2. Project summary</h2>
+<p>India uses more electricity each year. In hot months, the demand can be more than the supply. Then a state must cut the power for some customers.</p>
+<p>This project forecasts the monthly peak electricity demand for each Indian state. Each forecast has a range that shows how certain it is. The project also shows where and when the demand was more than the supply.</p>
+<p>The data comes from official monthly reports of the Central Electricity Authority (CEA). The reports cover January 2013 to October 2026. Weather data comes from Open-Meteo.</p>
+<p>This project replaces the earlier Olist e-commerce project. The owner deleted that project on 1 December 2026.</p>
+<h2>3. Field and industry</h2>
+<p>The project is in the field of energy analytics. Analysts in this field help power companies and grid operators plan supply, buy power and prevent shortages.</p>
+<table>
+<thead>
+<tr>
+<th>Organisation type</th>
+<th>Examples</th>
+<th>How they use this analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grid operators</td>
+<td>Grid-India, state load dispatch centres</td>
+<td>Plan the supply for the peak hours</td>
+</tr>
+<tr>
+<td>Distribution companies (DISCOMs)</td>
+<td>Tata Power, BSES, state DISCOMs</td>
+<td>Buy power in advance and plan for heat waves</td>
+</tr>
+<tr>
+<td>Generation companies</td>
+<td>NTPC, Adani Power, ReNew</td>
+<td>Plan plant capacity and maintenance</td>
+</tr>
+<tr>
+<td>Power exchanges</td>
+<td>Indian Energy Exchange (IEX)</td>
+<td>Expect high prices in shortage months</td>
+</tr>
+<tr>
+<td>Policy and planning</td>
+<td>CEA, Ministry of Power, NITI Aayog</td>
+<td>Plan new capacity for each state</td>
+</tr>
+<tr>
+<td>Consultancies</td>
+<td>Energy and infrastructure advisers</td>
+<td>Forecasts for clients</td>
+</tr>
+</tbody>
+</table>
+<p>The method is also useful outside energy. Forecasts with ranges help in retail stock, staff plans and finance.</p>
+<h2>4. Objectives</h2>
+<ol>
+<li>Collect a complete, official, monthly data set of peak demand for each state.</li>
+<li>Turn the PDF reports into one clean table that people can trust.</li>
+<li>Measure how the weather changes the demand in each state.</li>
+<li>Forecast the monthly peak demand with ranges, and test the forecasts honestly.</li>
+<li>Show which states had shortages and which states are at risk next summer.</li>
+<li>Show the results in a dashboard and a short memo for a manager.</li>
+</ol>
+<h2>5. Data sources</h2>
+<p>We examined five sources. The table gives the result for each source.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it has</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataful dataset 23505</td>
+<td>Clean table of state peak demand from 2006</td>
+<td>Not used. The dataset is not free.</td>
+</tr>
+<tr>
+<td>AIKOSH (IndiaAI portal)</td>
+<td>Monthly CEA datasets</td>
+<td>Not used. A login is necessary, and it has only about 30 scattered months.</td>
+</tr>
+<tr>
+<td>Grid-India daily reports</td>
+<td>Daily state demand</td>
+<td>Not used. No bulk download and no public interface.</td>
+</tr>
+<tr>
+<td>CEA "Power Supply Position - Peak"</td>
+<td>One PDF for each month, January 2013 to October 2026</td>
+<td>Used. It is free and official. 165 of 166 months have a file.</td>
+</tr>
+<tr>
+<td>Open-Meteo historical weather</td>
+<td>Daily temperature and rain for any place</td>
+<td>Used. It is free and needs no key.</td>
+</tr>
+</tbody>
+</table>
+<p>The CEA archive has no file for September 2015. AIKOSH also has no file for that month.</p>
+<h2>6. The data</h2>
+<h3>CEA monthly reports</h3>
+<p>Each report has one row for each state, region and the national total. Each row has these numbers:</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak demand (MW)</td>
+<td>The highest demand in the month</td>
+</tr>
+<tr>
+<td>Peak met (MW)</td>
+<td>The highest demand that the supply met</td>
+</tr>
+<tr>
+<td>Surplus or deficit (MW and %)</td>
+<td>The difference between the two</td>
+</tr>
+<tr>
+<td>Financial year to date</td>
+<td>The same four numbers from April to this month</td>
+</tr>
+</tbody>
+</table>
+<p>April reports have only the four numbers for the month. In April, the month and the financial year to date are the same.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Months with a file</td>
+<td>165 of 166 (January 2013 to October 2026)</td>
+</tr>
+<tr>
+<td>Rows that the parser read</td>
+<td>7,023</td>
+</tr>
+<tr>
+<td>Rows in the clean table</td>
+<td>6,911</td>
+</tr>
+<tr>
+<td>Entities</td>
+<td>42: 35 states and union territories, 5 regions, 1 national total, 1 utility (DVC)</td>
+</tr>
+</tbody>
+</table>
+<h3>Weather data</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Places</td>
+<td>One main city for each of 35 states and union territories</td>
+</tr>
+<tr>
+<td>Period</td>
+<td>1 January 2006 to 30 November 2026</td>
+</tr>
+<tr>
+<td>Rows</td>
+<td>267,365 daily rows</td>
+</tr>
+<tr>
+<td>Values</td>
+<td>Maximum, mean and minimum temperature, rainfall</td>
+</tr>
+<tr>
+<td>Missing values</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Data problems and cleaning decisions</h2>
+<p>The data is real, so it has problems. The project records each problem and each decision.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The sign of the deficit changed. In 2013 a shortage is negative. In 2026 it is positive.</td>
+<td>Calculate the shortage as demand minus met. Use the printed value only as a check.</td>
+</tr>
+<tr>
+<td>April reports have 4 numbers, not 8.</td>
+<td>The parser reads both layouts.</td>
+</tr>
+<tr>
+<td>Some names wrap onto two lines, for example "Dadra &amp;" and "Nagar Haveli".</td>
+<td>The parser joins the two lines.</td>
+</tr>
+<tr>
+<td>The Hindi names in old reports use a legacy font and are not readable.</td>
+<td>Use the English name after the "/".</td>
+</tr>
+<tr>
+<td>Names change: Orissa and Odisha, Keralam and Kerala, a typo "Telenagana".</td>
+<td>Map each name to one standard name.</td>
+</tr>
+<tr>
+<td>Footnote marks appear in names, for example "Tripura (*)".</td>
+<td>Remove the marks.</td>
+</tr>
+<tr>
+<td>Jammu and Kashmir became "UT of J&amp;K and Ladakh" in November 2019.</td>
+<td>Use one name: Jammu &amp; Kashmir and Ladakh.</td>
+</tr>
+<tr>
+<td>Dadra &amp; Nagar Haveli and Daman &amp; Diu merged. CEA reports them together from June 2022.</td>
+<td>Add the two parts for the earlier months. Mark these rows.</td>
+</tr>
+<tr>
+<td>Telangana started in June 2014. Before that, Andhra Pradesh includes Telangana.</td>
+<td>Keep the data. Record this break.</td>
+</tr>
+<tr>
+<td>The CEA archive file names have mistakes.</td>
+<td>Use the month that the archive page shows.</td>
+</tr>
+<tr>
+<td>September 2015 has no file.</td>
+<td>Record the gap. Do not invent the values.</td>
+</tr>
+<tr>
+<td>The April 2021 report gives 117,496 MW for the nation. The officially reported peak for that month is 182.4 GW. Each state is low by a similar amount.</td>
+<td>Keep the rows, but mark them as not valid. Do not use them in the analysis.</td>
+</tr>
+<tr>
+<td>Andaman &amp; Nicobar is not in the June and July 2015 reports.</td>
+<td>Record the gap.</td>
+</tr>
+<tr>
+<td>In March 2013, Madhya Pradesh shows peak met 3 MW above peak demand.</td>
+<td>Accept a difference of 5 MW or less as rounding.</td>
+</tr>
+</tbody>
+</table>
+<div class="caution">CAUTION: Do not add the peak demands of two areas as an exact value. The two peaks can occur at different times. The summed Dadra and Daman rows are an approximation.</div>
+<h2>8. Validation</h2>
+<p>We did these checks on the clean table:</p>
+<ul>
+<li>The printed surplus or deficit agrees with demand minus met in all 6,911 rows (difference of 1 MW or less).</li>
+<li>No entity has two rows for the same month.</li>
+<li>Delhi and the national total have all 165 months.</li>
+<li>The national peak demand in September 2023 is 243,271 MW. The reported national record for that month is 243.27 GW.</li>
+<li>The national peak demand in 2024-05 is 249,856 MW. The reported national record for that month is about 250 GW.</li>
+<li>The highest national peak in the data is 270,832 MW in 2026-05.</li>
+<li>The April 2020 report gives 133,200 MW. The reported value is 132.2 GW, so the April 2020 data is correct. The April 2021 report is not correct.</li>
+</ul>
+<h3>Automated data-quality checks</h3>
+<p>The script <code>scripts/check_data.py</code> runs 11 checks. All 11 checks pass.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Bad rows or months</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One row for each entity and month</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Demand and met are more than zero</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Met is not more than demand (5 MW rounding allowed)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Shortage equals demand minus met</td>
+<td>0</td>
+</tr>
+<tr>
+<td>The printed gap agrees with the shortage</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Each state has all months, except the recorded gaps</td>
+<td>0</td>
+</tr>
+<tr>
+<td>The national total has all months, except the source gap</td>
+<td>0</td>
+</tr>
+<tr>
+<td>The sum of state peaks is 0.95 to 1.25 times the national peak</td>
+<td>0</td>
+</tr>
+<tr>
+<td>The sum of region peaks is 0.98 to 1.15 times the national peak</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Large monthly jumps occur only in known months</td>
+<td>0</td>
+</tr>
+<tr>
+<td>The known bad month has the flag "not valid"</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The script <code>scripts/mutation_test.py</code> puts one deliberate error into a copy of the data for each check. All 11 errors were caught.</p>
+<p>The sum of state peaks is more than the national peak. The states do not reach their peaks at the same time.</p>
+<h2>9. Findings: weather and demand</h2>
+<p>We removed the growth trend from each state's demand. Then we compared the monthly ups and downs with the heat and the cold.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Number of states</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Summer peak that follows the heat</td>
+<td>20</td>
+<td>Delhi, West Bengal, Punjab, Haryana, Uttar Pradesh</td>
+</tr>
+<tr>
+<td>Winter peak</td>
+<td>8</td>
+<td>Himachal Pradesh, Jammu &amp; Kashmir and Ladakh, Rajasthan, Madhya Pradesh</td>
+</tr>
+<tr>
+<td>Weak link to the weather</td>
+<td>6</td>
+<td>Maharashtra, Telangana</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In Delhi, the correlation with heat is 0.88. Each 100 more cooling degree days go with about 19% more demand.</li>
+<li>In Delhi, the peak of 8,656 MW in June 2024 came in a month with a hottest day of 46 °C.</li>
+<li>In 14 of 34 states, the correlation with heat is more than 0.5.</li>
+<li>Rajasthan and Madhya Pradesh have their peak in December. Farm pumps for the winter crop (rabi) can cause this peak. Cold weather can also cause it. The data cannot show which cause is correct.</li>
+</ul>
+<div class="caution">CAUTION: Do not present these results as proof of a cause. They are correlations on monthly data with one city for each state.</div>
+<h2>10. Forecasting results</h2>
+<h3>Method</h3>
+<p>The models forecast the change against the same month last year.</p>
+<ul>
+<li>For the baseline, we use last year's value and the growth of the last 12 months.</li>
+<li>The model corrects the growth for each state. It also uses the weather difference against last year.</li>
+<li>We do not know the weather of a future month. Thus the test gives the model the typical weather for that month.</li>
+<li>We forecast each month from January 2024 to October 2026 with only earlier data. We did this 1 month and 6 months ahead.</li>
+<li>The test has 34 states and 1,156 forecasts for each horizon.</li>
+</ul>
+<h3>Results, 6 months ahead</h3>
+<table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th>Average error (MAPE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>6.69%</td>
+</tr>
+<tr>
+<td>Model without weather</td>
+<td>5.87%</td>
+</tr>
+<tr>
+<td>Model with typical weather</td>
+<td>5.71%</td>
+</tr>
+<tr>
+<td>Model with the real weather (not possible in practice)</td>
+<td>5.61%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The model is better than the baseline in 29 of 34 states.</li>
+<li>One month ahead, the error is 5.56% for the model and 6.11% for the baseline.</li>
+<li>The growth correction gives most of the improvement. The growth in the baseline is too high.</li>
+<li>The weather gives a smaller improvement.</li>
+</ul>
+<h3>Forecast ranges</h3>
+<p>We made the ranges from the forecast errors of 2019 to 2023. Then we tested them on 2024 to 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Target</th>
+<th>Real value inside the range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80% range</td>
+<td>80%</td>
+<td>88.4%</td>
+</tr>
+<tr>
+<td>95% range</td>
+<td>95%</td>
+<td>98.0%</td>
+</tr>
+</tbody>
+</table>
+<p>The ranges are too wide by 6 to 8 points. The years 2021 and 2022 had a large recovery after COVID-19. These years are in the calibration period. We did not change the ranges to make them look correct.</p>
+<h3>Forecast for summer 2027</h3>
+<ul>
+<li>The forecast covers 2027-04, 2027-05 and 2027-06 for all 35 states and union territories.</li>
+<li>It has two cases: typical weather and a hot year (the 90th percentile).</li>
+<li>The median growth against 2026 is 4.4%.</li>
+<li>For 2027-05, the forecast for Uttar Pradesh is 34,474 MW. The 80% range is 30,766 to 38,629 MW. The highest peak that Uttar Pradesh met before is 32,673 MW.</li>
+<li>Lakshadweep has no weather data. It gets only the baseline forecast.</li>
+</ul>
+<h2>11. Shortage results</h2>
+<h3>History, 2013 to 2026</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>National average shortage, financial year 2014</td>
+<td>4.96%</td>
+</tr>
+<tr>
+<td>National average shortage, financial years 2025 and 2026</td>
+<td>0.03%</td>
+</tr>
+<tr>
+<td>National peak demand, financial year 2014</td>
+<td>135,918 MW</td>
+</tr>
+<tr>
+<td>National peak demand, financial year 2025</td>
+<td>249,856 MW</td>
+</tr>
+<tr>
+<td>Uttar Pradesh average shortage, 2014 to 2016</td>
+<td>11.8%</td>
+</tr>
+<tr>
+<td>Uttar Pradesh average shortage, 2024 to 2026</td>
+<td>0.18%</td>
+</tr>
+</tbody>
+</table>
+<p>India almost removed its peak shortages. In the same period, the peak demand increased by more than 80%.</p>
+<p>The largest recent shortfalls (financial years 2024 to 2026) were in Maharashtra (3,506 MW), Haryana (1,450 MW), Bihar (629 MW) and Uttar Pradesh (620 MW).</p>
+<h3>Summer 2027</h3>
+<p>The demand increases by about 4% each year. Thus most states must meet a new record peak in 2027. A new record is not a shortage. A shortage occurs only if the supply does not increase. The data has no information about new power plants.</p>
+<p>The watch list has the states that must meet a new record and also had a shortfall of 1% or more in 2024 to 2026.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Increase above its record</th>
+<th>Worst recent shortfall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uttar Pradesh</td>
+<td>2,144 MW (3,520 MW in a hot year)</td>
+<td>620 MW</td>
+</tr>
+<tr>
+<td>Haryana</td>
+<td>763 MW (1,800 MW in a hot year)</td>
+<td>1,450 MW</td>
+</tr>
+<tr>
+<td>Maharashtra</td>
+<td>Only in a hot year: 268 MW</td>
+<td>3,506 MW</td>
+</tr>
+<tr>
+<td>Bihar, Jharkhand, Uttarakhand, Kerala, Chhattisgarh</td>
+<td>52 to 301 MW</td>
+<td>1% to 8% of the peak</td>
+</tr>
+</tbody>
+</table>
+<p>The watch list has 13 states in total. The other states are small union territories and states in the north-east.</p>
+<div class="caution">CAUTION: Do not call a state on the watch list a certain shortage. The list shows where the supply must grow. It does not show the plans for new capacity.</div>
+<h2>12. Outputs for people</h2>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Place</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>http://127.0.0.1:4211</td>
+<td>Four pages: India overview, state explorer, forecast accuracy, summer 2027 watch list</td>
+</tr>
+<tr>
+<td>Memo</td>
+<td><code>reports/memo.md</code></td>
+<td>One page for a manager in SCQA form, with an action table</td>
+</tr>
+<tr>
+<td>Number check</td>
+<td><code>scripts/run_all.py</code></td>
+<td>Rebuilds all and compares 12 numbers in the memo and the README with the data</td>
+</tr>
+<tr>
+<td>Betadoc site</td>
+<td><code>betadoc/index.html</code></td>
+<td>A public page that tells the story of the project</td>
+</tr>
+<tr>
+<td>README</td>
+<td><code>README.md</code></td>
+<td>Sources, gaps, results and the steps to repeat the work</td>
+</tr>
+</tbody>
+</table>
+<h3>Dashboard checks</h3>
+<ul>
+<li>The Streamlit test tool shows 0 errors on all four pages.</li>
+<li>A browser test at 1400 pixels shows 0 console errors and no cut numbers.</li>
+<li>PM2 keeps the dashboard on after a restart. It uses the windowless Python program.</li>
+<li>The dashboard has an optional PIN. The PIN is off on this computer. It must be on before a public release.</li>
+</ul>
+<h3>Number check</h3>
+<p>The script compares each number with the value from the data files. It also finds each copy of a key number in its usual words. Each copy must agree.</p>
+<ul>
+<li>With the real memo and README, all 12 numbers agree.</li>
+<li>A test copy of the memo had one wrong number in the summary and the correct number in the table. The script found the error.</li>
+<li>A test copy of the README had a wrong range value. The script found the error.</li>
+</ul>
+<h3>Betadoc site</h3>
+<ul>
+<li>The site is one HTML file with the CSS inside. It uses no outside files except three screenshots of the real dashboard.</li>
+<li>It has a light theme and a dark theme.</li>
+<li>Its status table comes from the phasedoc. It shows 7 items as built, 2 as partly built and 1 for later.</li>
+<li>A browser test shows 0 console errors. On a phone width (390 pixels), the page does not move to the side.</li>
+</ul>
+<div class="caution">CAUTION: Do not publish the betadoc site or the dashboard without the owner's approval. Publication makes the project public.</div>
+<div style="break-inside: avoid"><h2>13. Pipeline</h2>
+<p>The pipeline moves the data through seven stages. All seven stages are complete.</p><div class="flow"><div class="stage"><b>1. Get</b><span>CEA PDFs + weather</span><em>raw files · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>2. Parse</b><span>read PDF tables</span><em>rows · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>3. Clean</b><span>names, shortage</span><em>clean table · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>4. Check</b><span>11 quality checks</span><em>11 of 11 pass · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>5. Features</b><span>weather per month</span><em>5,591 rows · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>6. Forecast</b><span>models, backtest</span><em>MAPE 5.7% · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>7. Present</b><span>dashboard, memo</span><em>betadoc · done</em></div></div></div>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Input</th>
+<th>Action</th>
+<th>Output</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Get</td>
+<td>CEA archive, Open-Meteo</td>
+<td>Download the PDFs and the weather</td>
+<td>Raw files</td>
+<td><span class="badge done">Done</span></td></tr>
+<tr>
+<td>2. Parse</td>
+<td>165 PDFs</td>
+<td>Read the state table from each PDF</td>
+<td>7,023 rows</td>
+<td><span class="badge done">Done</span></td></tr>
+<tr>
+<td>3. Clean</td>
+<td>Parsed rows</td>
+<td>Standard names, entity types, shortage check</td>
+<td>6,911 clean rows</td>
+<td><span class="badge done">Done</span></td></tr>
+<tr>
+<td>4. Check</td>
+<td>Clean table</td>
+<td>Run the data-quality checks</td>
+<td>11 of 11 pass</td>
+<td><span class="badge done">Done</span></td></tr>
+<tr>
+<td>5. Features</td>
+<td>Weather data</td>
+<td>Make monthly weather values for each state</td>
+<td>5,591 state-months with weather</td>
+<td><span class="badge done">Done</span></td></tr>
+<tr>
+<td>6. Forecast</td>
+<td>Clean table and features</td>
+<td>Train models, test them, add ranges</td>
+<td>Backtest and summer 2027 forecast</td>
+<td><span class="badge done">Done</span></td></tr>
+<tr>
+<td>7. Present</td>
+<td>Results</td>
+<td>Dashboard and memo</td>
+<td>Dashboard, memo, betadoc site</td>
+<td><span class="badge done">Done</span></td></tr>
+</tbody>
+</table>
+<h2>14. Workflow</h2>
+<h3>Procedure: build the data from the start</h3>
+<ol>
+<li>Make a Python virtual environment in the project folder.</li>
+<li>Run <code>scripts/fetch_cea.py</code> to download the CEA PDFs.</li>
+<li>Make sure that the script shows "165/166 files ok".</li>
+<li>Run <code>scripts/fetch_weather.py</code> to download the weather.</li>
+<li>If the weather service shows error 429, let the script wait. It tries again.</li>
+<li>Run <code>scripts/parse_cea.py</code> to read the PDFs.</li>
+<li>Run <code>scripts/clean_cea.py</code> to make the clean table.</li>
+<li>Make sure that the script shows "printed-gap check failures: 0".</li>
+<li>Run <code>scripts/check_data.py</code>. Make sure that the script shows "11/11 checks passed".</li>
+<li>If a check fails, stop. Examine the data before you continue.</li>
+</ol>
+<div class="caution">CAUTION: Do not click a cookie choice for the owner on a website. The owner makes that choice.</div>
+<h3>Procedure: the work cycle for each question</h3>
+<ol>
+<li>Write the question in one sentence.</li>
+<li>Write the code in a new script.</li>
+<li>Run the code and read the result.</li>
+<li>Compare the result with a second source or a known fact.</li>
+<li>Write the finding with one number.</li>
+<li>Write one recommendation for one owner.</li>
+</ol>
+<h2>15. Tracking (phasedoc)</h2>
+<p>The phasedoc is the tracking page of the project at http://127.0.0.1:6804. Each task has an acceptance test. We mark a task as done only after its test runs and passes.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Content</th>
+<th>Done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 Setup and tracking</td>
+<td>Cockpit and hub note</td>
+<td>2 of 2</td>
+</tr>
+<tr>
+<td>P1 Data acquisition</td>
+<td>CEA PDFs, weather, source log</td>
+<td>3 of 3</td>
+</tr>
+<tr>
+<td>P2 Extraction and cleaning</td>
+<td>Parse, names, shortage check, known facts</td>
+<td>4 of 4</td>
+</tr>
+<tr>
+<td>P3 Data quality</td>
+<td>Automated checks, gaps and breaks</td>
+<td>2 of 2</td>
+</tr>
+<tr>
+<td>P4 Features</td>
+<td>Weather features, weather effect</td>
+<td>2 of 2</td>
+</tr>
+<tr>
+<td>P5 Forecasting</td>
+<td>Baseline, model, ranges, next summer</td>
+<td>4 of 4</td>
+</tr>
+<tr>
+<td>P6 Shortage analysis</td>
+<td>Shortage by state, risk next summer</td>
+<td>2 of 2</td>
+</tr>
+<tr>
+<td>P7 Presentation</td>
+<td>Dashboard, guide, memo</td>
+<td>3 of 3</td>
+</tr>
+<tr>
+<td>P8 Publish and pitch</td>
+<td>GitHub, pitch, betadoc site, publication</td>
+<td>1 of 4</td>
+</tr>
+</tbody>
+</table>
+<p>Total: 23 of 26 tasks done (88%). The phasedoc now has two more tasks for the betadoc.</p>
+<h2>16. Open tasks</h2>
+<ol>
+<li>Choose where to publish the betadoc and the dashboard (owner).</li>
+<li>Publish the code on GitHub (owner).</li>
+<li>Practise the 3-minute pitch (owner).</li>
+</ol>
+<p>The full rebuild with <code>scripts/run_all.py</code> passed on 1 December 2026. All 12 checked numbers agree.</p>
+<div class="caution">CAUTION: Close data files in Excel before you run the rebuild. Excel locks an open file, and the script cannot write it.</div>
+<h2>17. Main terms (glossary)</h2>
+<h3>Power terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MW</td>
+<td>Megawatt. A unit of electrical power. 1,000 MW is 1 GW.</td>
+</tr>
+<tr>
+<td>Peak demand</td>
+<td>The highest power that customers need in a period.</td>
+</tr>
+<tr>
+<td>Peak met</td>
+<td>The highest demand that the supply met in the same period.</td>
+</tr>
+<tr>
+<td>Shortage</td>
+<td>Peak demand minus peak met. A shortage means that some customers had no power.</td>
+</tr>
+<tr>
+<td>CEA</td>
+<td>Central Electricity Authority. A government body under the Ministry of Power.</td>
+</tr>
+<tr>
+<td>Grid-India</td>
+<td>The national grid operator. Its old name is POSOCO.</td>
+</tr>
+<tr>
+<td>DISCOM</td>
+<td>Distribution company. It sells electricity to homes and businesses.</td>
+</tr>
+<tr>
+<td>DVC</td>
+<td>Damodar Valley Corporation. A power utility in the east of India.</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>A group of states, for example the Northern Region.</td>
+</tr>
+<tr>
+<td>Financial year (FY)</td>
+<td>April to March.</td>
+</tr>
+<tr>
+<td>Load shedding</td>
+<td>A planned cut of power when the supply is too small.</td>
+</tr>
+<tr>
+<td>Shortfall</td>
+<td>The same as shortage. Demand that the supply did not meet.</td>
+</tr>
+<tr>
+<td>Record peak</td>
+<td>The highest peak demand that a state met before.</td>
+</tr>
+<tr>
+<td>Watch list</td>
+<td>States that must meet a new record and had a recent shortfall.</td>
+</tr>
+</tbody>
+</table>
+<h3>Data and method terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF parsing</td>
+<td>Reading tables from PDF files with a program.</td>
+</tr>
+<tr>
+<td>Clean table</td>
+<td>Data after the fixes, ready for analysis.</td>
+</tr>
+<tr>
+<td>Entity</td>
+<td>One row type in the table: a state, a region, the nation or a utility.</td>
+</tr>
+<tr>
+<td>Structural break</td>
+<td>A change in what a number means, for example when a state splits.</td>
+</tr>
+<tr>
+<td>Mutation test</td>
+<td>A deliberate error that shows that a check can fail.</td>
+</tr>
+<tr>
+<td>Diversity</td>
+<td>States reach their peaks at different times. Thus the national peak is less than the sum of the state peaks.</td>
+</tr>
+<tr>
+<td>Parquet</td>
+<td>A compact file format for tables.</td>
+</tr>
+<tr>
+<td>Cooling degree days</td>
+<td>How much hotter than 24 °C each day was, added for the month. It shows the need for cooling.</td>
+</tr>
+<tr>
+<td>Heating degree days</td>
+<td>How much colder than 18 °C each day was, added for the month. It shows the need for heating.</td>
+</tr>
+<tr>
+<td>Correlation</td>
+<td>A number from -1 to 1. It shows how closely two values go up and down together.</td>
+</tr>
+<tr>
+<td>Rabi</td>
+<td>The winter crop season in India. Farms use electric pumps to water these crops.</td>
+</tr>
+<tr>
+<td>Seasonality</td>
+<td>A pattern that comes back each year, for example high demand in May.</td>
+</tr>
+<tr>
+<td>Trend</td>
+<td>The long-term increase or decrease.</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>A simple forecast. A good model must be better than the baseline.</td>
+</tr>
+<tr>
+<td>Backtest</td>
+<td>A test that forecasts past months with only earlier data, then compares with the real values.</td>
+</tr>
+<tr>
+<td>MAPE</td>
+<td>Mean absolute percentage error. The average forecast error in percent.</td>
+</tr>
+<tr>
+<td>Prediction interval</td>
+<td>A range that likely holds the real value, for example 80% or 95%.</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>How often the real value was inside the range.</td>
+</tr>
+<tr>
+<td>Conformal prediction</td>
+<td>A method that makes ranges from the errors of past forecasts.</td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>How far ahead a forecast looks, for example 6 months.</td>
+</tr>
+<tr>
+<td>Typical weather</td>
+<td>The average weather for a month over many years.</td>
+</tr>
+<tr>
+<td>Ablation</td>
+<td>A test that removes one part of a model to see what that part adds.</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>A test that uses information that is not available in practice. It shows the best possible result.</td>
+</tr>
+</tbody>
+</table>
+<h3>Tool terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python, pandas</td>
+<td>A programming language and its table library.</td>
+</tr>
+<tr>
+<td>PyMuPDF</td>
+<td>A Python library that reads PDF files.</td>
+</tr>
+<tr>
+<td>Open-Meteo</td>
+<td>A free weather data service.</td>
+</tr>
+<tr>
+<td>PM2</td>
+<td>A process manager. It keeps the tracking page on after a restart.</td>
+</tr>
+<tr>
+<td>Phasedoc</td>
+<td>A tracking page with tasks, tests and a live status.</td>
+</tr>
+<tr>
+<td>STE</td>
+<td>Simplified Technical English. Short sentences and simple words.</td>
+</tr>
+<tr>
+<td>Streamlit</td>
+<td>A Python tool that makes web dashboards.</td>
+</tr>
+<tr>
+<td>Betadoc</td>
+<td>A public web page that tells the story of a project and links to the live demo.</td>
+</tr>
+<tr>
+<td>SCQA</td>
+<td>Situation, Complication, Question, Answer. A structure for a memo.</td>
+</tr>
+<tr>
+<td>Reconcile</td>
+<td>Compare the numbers in a document with the numbers in the data.</td>
+</tr>
+</tbody>
+</table>
+<h2>18. Limitations</h2>
+<ul>
+<li>One city gives the weather for each state. Large states have many climates.</li>
+<li>The data is monthly. It does not show the exact hour of the peak.</li>
+<li>September 2015 has no data. The April 2021 data is not valid.</li>
+<li>Before June 2014, Andhra Pradesh includes Telangana.</li>
+<li>The summed Dadra and Daman values before June 2022 are an approximation.</li>
+<li>The data shows the demand that the grid saw. It does not show demand that was never connected.</li>
+<li>The forecast ranges are too wide. They contain the real value more often than the target.</li>
+<li>The 2027 forecast uses typical weather and one hot case. A real summer can be different.</li>
+</ul></body></html>

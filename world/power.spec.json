@@ -1,0 +1,36 @@
+{
+  "title": "Power Demand India 3D",
+  "subtitle": "CEA monthly Power Supply Position reports, 35 states and UTs, Jan 2013 - Oct 2026",
+  "domain": "energy",
+  "currency": "",
+  "metrics": [
+    {"key": "peak", "label": "Highest peak demand (MW)", "agg": "max", "col": "demand_mw", "fmt": "int"},
+    {"key": "met_peak", "label": "Highest peak met (MW)", "agg": "max", "col": "met_mw", "fmt": "int"},
+    {"key": "short_sum", "label": "Shortage MW summed over months", "agg": "sum", "col": "shortage_mw", "fmt": "int"},
+    {"key": "dem_sum", "label": "Demand MW summed over months", "agg": "sum", "col": "demand_mw", "fmt": "int"},
+    {"key": "short_pct", "label": "Shortage", "expr": "short_sum/dem_sum*100", "fmt": "pct"},
+    {"key": "worst", "label": "Worst monthly shortfall (MW)", "agg": "max", "col": "shortage_mw", "fmt": "int"},
+    {"key": "months", "label": "State-months", "agg": "rows", "fmt": "int"},
+    {"key": "states", "label": "States and UTs", "agg": "nunique", "col": "State", "fmt": "int"}
+  ],
+  "kpis": ["short_pct", "peak", "worst", "states"],
+  "health": {"metric": "short_pct", "good": "low", "range": [0, 1.23, 4.5], "goodText": "Demand met", "badText": "Shortages"},
+  "card": ["peak", "met_peak", "short_pct", "worst"],
+  "story": {"kind": "good", "title": "Shortages nearly gone",
+            "text": "Across the 35 states and UTs, unmet peak demand fell from 4.33% of demand in 2013-16 to 0.28% in 2024-27, while the highest state peak rose from 20,973 MW to 33,197 MW."},
+  "notes": {
+    "Uttar Pradesh": "On the summer 2027 watch list: its forecast is 2,144 MW above the highest peak it has ever met (3,520 MW in a hot year). Worst monthly shortfall in the data: 4,650 MW.",
+    "Maharashtra": "On the summer 2027 watch list: the largest recent shortfall, 3,506 MW (10.6% of peak) in FY2024-26. Its typical forecast is below its record; it needs a new record only in a hot year (+268 MW).",
+    "Watch list": "13 states must beat their record peak in summer 2027 AND fell short by at least 1% of peak in FY2024-26. A new record alone is not a shortage forecast: there is no capacity data.",
+    "2024-27": "FY2024 to October 2026. Unmet demand is 0.28% of demand, down from 4.33% in 2013-16."
+  },
+  "slots": {
+    "fixtures": {"dimension": "State", "label": "State", "top": 8, "size": "peak", "rank_by": "peak", "sizeLabel": "MW highest peak"},
+    "movers": {"dimension": "Region", "label": "Grid region", "top": 5, "size": "peak", "sizeLabel": "MW highest peak", "speed": "months",
+               "card": ["peak", "short_pct", "worst", "states"]},
+    "terminals": {"dimension": "Period", "label": "Financial years", "size": "peak", "sizeLabel": "MW highest peak",
+                  "order": ["2013-16", "2017-20", "2021-23", "2024-27"], "card": ["peak", "short_pct", "worst", "states"]},
+    "actors": {"dimension": "Summer 2027 status", "label": "Summer 2027 status", "size": "states", "sizeLabel": "states",
+               "people": 17, "card": ["states", "peak", "short_pct", "worst"]}
+  }
+}

@@ -1,0 +1,19 @@
+# environments and secrets
+.venv/
+__pycache__/
+*.pyc
+.env*
+.vercel/
+
+# raw downloads (re-fetch with scripts/fetch_cea.py and scripts/fetch_weather.py)
+data/raw/cea_peak/
+data/raw/aikosh/
+data/raw/weather/
+*.log
+
+# third-party skill, not ours to redistribute
+data-world-3d/
+
+# editor / office leftovers
+~$*
+.DS_Store

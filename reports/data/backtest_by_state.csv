@@ -1,0 +1,69 @@
+horizon,weather,entity,n,mape_baseline,mape_model,wmape_baseline,wmape_model,mape_model_no_weather,model_wins
+1,typical,Andaman & Nicobar,34,4.77,4.94,4.75,4.91,4.71,False
+1,typical,Andhra Pradesh,34,7.66,6.86,7.55,6.83,7.15,True
+1,typical,Arunachal Pradesh,34,8.07,8.56,8.0,8.68,8.2,False
+1,typical,Assam,34,4.83,4.57,4.96,4.63,4.68,True
+1,typical,Bihar,34,4.47,4.42,4.27,4.23,4.32,True
+1,typical,Chandigarh,34,10.69,8.82,10.78,8.78,9.02,True
+1,typical,Chhattisgarh,34,6.62,5.49,6.59,5.48,6.48,True
+1,typical,Dadra & Nagar Haveli and Daman & Diu,34,2.4,2.19,2.38,2.17,2.17,True
+1,typical,Delhi,34,7.52,5.71,7.34,5.61,6.67,True
+1,typical,Goa,34,3.43,3.38,3.51,3.46,3.36,True
+1,typical,Gujarat,34,6.14,6.48,6.27,6.69,6.35,False
+1,typical,Haryana,34,6.3,4.95,6.65,5.0,6.19,True
+1,typical,Himachal Pradesh,34,2.67,2.77,2.61,2.71,2.74,False
+1,typical,Jammu & Kashmir and Ladakh,34,5.86,5.46,5.89,5.46,5.22,True
+1,typical,Jharkhand,34,7.2,5.98,7.19,5.96,6.37,True
+1,typical,Karnataka,34,10.75,9.72,10.34,9.45,9.88,True
+1,typical,Kerala,34,7.19,7.41,7.54,7.96,6.98,False
+1,typical,Madhya Pradesh,34,7.82,7.18,7.43,6.68,7.33,True
+1,typical,Maharashtra,34,6.8,5.86,6.77,5.85,5.65,True
+1,typical,Manipur,34,5.3,4.98,5.31,4.96,4.98,True
+1,typical,Meghalaya,34,7.77,5.69,7.79,5.71,7.01,True
+1,typical,Mizoram,34,5.33,4.98,5.39,5.0,5.03,True
+1,typical,Nagaland,34,4.0,3.63,3.95,3.6,3.62,True
+1,typical,Odisha,34,5.86,5.67,6.13,5.89,5.75,True
+1,typical,Puducherry,34,4.29,3.94,4.19,3.85,4.09,True
+1,typical,Punjab,34,6.59,5.75,6.34,5.54,5.9,True
+1,typical,Rajasthan,34,7.09,6.86,6.67,6.47,7.44,True
+1,typical,Sikkim,34,9.16,8.19,9.0,8.01,8.21,True
+1,typical,Tamil Nadu,34,4.19,3.99,4.24,4.08,3.99,True
+1,typical,Telangana,34,6.93,6.91,7.09,6.9,6.89,True
+1,typical,Tripura,34,7.31,6.5,6.85,6.1,6.39,True
+1,typical,Uttar Pradesh,34,3.53,3.33,3.42,3.28,4.21,True
+1,typical,Uttarakhand,34,4.34,3.5,4.41,3.57,3.76,True
+1,typical,West Bengal,34,4.72,4.36,4.67,4.46,4.54,True
+6,typical,Andaman & Nicobar,34,5.34,5.55,5.31,5.53,4.78,False
+6,typical,Andhra Pradesh,34,10.26,7.48,10.16,7.36,8.25,True
+6,typical,Arunachal Pradesh,34,9.55,9.75,9.41,10.01,9.33,False
+6,typical,Assam,34,4.37,4.19,4.52,4.23,4.5,True
+6,typical,Bihar,34,4.74,4.56,4.6,4.41,4.41,True
+6,typical,Chandigarh,34,11.09,8.16,11.49,8.24,8.09,True
+6,typical,Chhattisgarh,34,6.49,5.68,6.43,5.67,6.59,True
+6,typical,Dadra & Nagar Haveli and Daman & Diu,34,2.44,2.22,2.42,2.2,2.2,True
+6,typical,Delhi,34,8.9,5.63,8.99,5.58,6.31,True
+6,typical,Goa,34,3.98,3.78,4.06,3.82,3.72,True
+6,typical,Gujarat,34,6.69,6.58,6.81,6.77,6.41,True
+6,typical,Haryana,34,7.07,5.28,7.65,5.47,6.28,True
+6,typical,Himachal Pradesh,34,2.96,2.9,2.89,2.83,2.92,True
+6,typical,Jammu & Kashmir and Ladakh,34,5.74,5.36,5.7,5.33,5.03,True
+6,typical,Jharkhand,34,8.67,6.19,8.56,6.1,6.26,True
+6,typical,Karnataka,34,11.6,9.22,10.98,8.91,9.66,True
+6,typical,Kerala,34,9.2,7.98,9.66,8.58,7.89,True
+6,typical,Madhya Pradesh,34,7.58,7.72,7.13,7.23,7.78,False
+6,typical,Maharashtra,34,7.03,5.57,6.99,5.54,5.66,True
+6,typical,Manipur,34,6.05,5.05,6.02,5.03,4.81,True
+6,typical,Meghalaya,34,8.72,5.39,8.73,5.37,6.6,True
+6,typical,Mizoram,34,5.59,5.05,5.63,5.04,5.02,True
+6,typical,Nagaland,34,4.19,4.29,4.14,4.27,3.92,False
+6,typical,Odisha,34,6.32,5.92,6.62,6.1,5.88,True
+6,typical,Puducherry,34,4.28,3.94,4.19,3.84,4.16,True
+6,typical,Punjab,34,6.38,5.53,6.38,5.3,5.88,True
+6,typical,Rajasthan,34,7.43,7.0,7.03,6.6,7.69,True
+6,typical,Sikkim,34,11.61,7.8,11.49,7.53,7.86,True
+6,typical,Tamil Nadu,34,4.38,4.01,4.43,4.1,4.04,True
+6,typical,Telangana,34,7.02,7.71,7.22,7.61,7.77,False
+6,typical,Tripura,34,7.51,6.98,7.0,6.58,7.17,True
+6,typical,Uttar Pradesh,34,4.13,3.54,4.13,3.5,4.24,True
+6,typical,Uttarakhand,34,5.45,3.44,5.55,3.52,3.77,True
+6,typical,West Bengal,34,4.74,4.53,4.64,4.7,4.66,True
