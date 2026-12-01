@@ -243,15 +243,22 @@ CAUTION: Do not call a state on the watch list a certain shortage. The list show
 
 | Output | Place | Purpose |
 |---|---|---|
-| Dashboard | http://127.0.0.1:4211 | Four pages: India overview, state explorer, forecast accuracy, summer 2027 watch list |
+| Dashboard | http://127.0.0.1:4211 | Five pages: India overview, state explorer, growth and seasons, forecast accuracy, summer 2027 watch list |
 | Memo | `reports/memo.md` | One page for a manager in SCQA form, with an action table |
 | Number check | `scripts/run_all.py` | Rebuilds all and compares 12 numbers in the memo and the README with the data |
-| Betadoc site | `betadoc/index.html` | A public page that tells the story of the project |
+| Betadoc site | https://power-demand-betadoc.vercel.app | A public page that tells the story of the project |
+| 3D view | https://power-demand-betadoc.vercel.app/power-3d.html | A 3D scene. The 8 largest states are wind turbines. The 5 regions are trucks. The color shows the shortage. |
+| SQL queries | `sql/` | Ten analyses in SQL on a DuckDB database |
+| Pitch | `reports/pitch.md` | A 3-minute talk about the project, with answers to likely questions |
 | README | `README.md` | Sources, gaps, results and the steps to repeat the work |
 
 ### Dashboard checks
 
-- The Streamlit test tool shows 0 errors on all four pages.
+- The Streamlit test tool shows 0 errors on all five pages.
+- `scripts/test_dashboard.py` opens the state page for each of the 35 states. It compares the numbers in the chart titles with their sources. The peak month must agree with SQL query 09. The heat correlation must agree with `weather_effect.csv`. The forecast errors must agree with `backtest_by_state.csv`. All 35 states pass.
+- The state page shows the season of the state and the link between demand and heat. It also shows the forecast and the real demand.
+- The page "Growth and seasons" shows a heat map of the demand in each month. It also shows the growth of each state.
+- Each table has a button that downloads the data as a CSV file. Each page can show the SQL query for its numbers.
 - A browser test at 1400 pixels shows 0 console errors and no cut numbers.
 - PM2 keeps the dashboard on after a restart. It uses the windowless Python program.
 - The dashboard has an optional PIN. The PIN is off on this computer. It must be on before a public release.
@@ -273,6 +280,8 @@ The script compares each number with the value from the data files. It also find
 
 CAUTION: Do not publish the betadoc site or the dashboard without the owner's approval. Publication makes the project public.
 
+The owner approved the publication of the betadoc site and the 3D view. The dashboard stays on this computer.
+
 ## 13. Pipeline
 
 The pipeline moves the data through seven stages. All seven stages are complete.
@@ -286,6 +295,26 @@ The pipeline moves the data through seven stages. All seven stages are complete.
 | 5. Features | Weather data | Make monthly weather values for each state | 5,591 state-months with weather | Done |
 | 6. Forecast | Clean table and features | Train models, test them, add ranges | Backtest and summer 2027 forecast | Done |
 | 7. Present | Results | Dashboard and memo | Dashboard, memo, betadoc site | Done |
+
+### SQL layer
+
+The SQL layer gives the same analyses in SQL. SQL is the usual language for data in companies.
+
+- `scripts/build_db.py` puts the clean tables into one DuckDB file, `data/power.duckdb`.
+- The database has 4 tables: `peak_monthly`, `features_monthly`, `backtest_predictions` and `forecast_summer_2027`.
+- It has 2 views. `valid_peak` keeps the valid months and adds the financial year and the shortage percent. `state_fy` has one row for each state in each financial year.
+- The folder `sql/` has 10 queries. Queries 01 to 07 give the shortage tables, the summer 2027 watch list and the forecast errors.
+- Query 08 gives the growth of the peak demand of each state. Telangana has the fastest growth: 10.47% each year from FY2016 to FY2026.
+- Query 09 gives the peak month of each state. The peak month of Punjab is July. Its demand in July is 39.38% more than in its average month.
+- Query 10 gives the demand of each state in each month. The dashboard uses it for the heat map.
+- The forecasts stay in Python. SQL reads the forecast results.
+
+`scripts/sql_check.py` compares the result of each query with the result from Python.
+
+- All 10 queries agree with Python. The difference is not more than one unit in the last decimal place.
+- The script then changes the data in a copy of the database two times. It must find each change.
+- Change 1: one shortage value of Uttar Pradesh gets 500 MW more. Three queries find the change.
+- Change 2: the forecast of Haryana gets 3,000 MW less. The watch-list query finds the change.
 
 ## 14. Workflow
 
@@ -325,19 +354,19 @@ The phasedoc is the tracking page of the project at http://127.0.0.1:6804. Each 
 | P3 Data quality | Automated checks, gaps and breaks | 2 of 2 |
 | P4 Features | Weather features, weather effect | 2 of 2 |
 | P5 Forecasting | Baseline, model, ranges, next summer | 4 of 4 |
-| P6 Shortage analysis | Shortage by state, risk next summer | 2 of 2 |
-| P7 Presentation | Dashboard, guide, memo | 3 of 3 |
+| P6 Shortage analysis | Shortage by state, risk next summer, SQL layer | 3 of 3 |
+| P7 Presentation | Dashboard, guide, memo, 3D view | 4 of 4 |
 | P8 Publish and pitch | GitHub, pitch, betadoc site, publication | 1 of 4 |
 
-Total: 23 of 26 tasks done (88%). The phasedoc now has two more tasks for the betadoc.
+Total: 25 of 28 tasks done (89%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.
 
 ## 16. Open tasks
 
-1. Choose where to publish the betadoc and the dashboard (owner).
-2. Publish the code on GitHub (owner).
-3. Practise the 3-minute pitch (owner).
+1. Practise the 3-minute pitch. Make sure that it takes less than 3 minutes 30 seconds (owner).
+2. Decide if the GitHub repository becomes public (owner). The private repository is https://github.com/devanshi-sys/power-demand-india.
+3. Decide if the dashboard becomes public with a PIN (owner).
 
-The full rebuild with `scripts/run_all.py` passed on 1 December 2026. All 12 checked numbers agree.
+The full rebuild with `scripts/run_all.py` passed on 1 December 2026. All 12 checked numbers agree. The rebuild also makes the DuckDB database and runs the SQL check.
 
 CAUTION: Close data files in Excel before you run the rebuild. Excel locks an open file, and the script cannot write it.
 
@@ -404,6 +433,10 @@ CAUTION: Close data files in Excel before you run the rebuild. Excel locks an op
 | Betadoc | A public web page that tells the story of a project and links to the live demo. |
 | SCQA | Situation, Complication, Question, Answer. A structure for a memo. |
 | Reconcile | Compare the numbers in a document with the numbers in the data. |
+| SQL | Structured Query Language. A language that gets and calculates data from tables. |
+| DuckDB | A database in one file. It runs SQL on this computer, without a server. |
+| View | A saved SQL query. You can use it as a table. |
+| Window function | A SQL function that uses near rows, for example the value of the previous year (`LAG`). |
 
 ## 18. Limitations
 

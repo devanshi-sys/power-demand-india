@@ -41,7 +41,7 @@ short by at least 1% of peak in the last three years. Uttar Pradesh needs 2,144 
 3,520 MW in a hot year. Haryana needs 763 MW above its record.
 
 **[2:35] What I delivered.**
-A dashboard with four pages, a one-page memo, a project guide, and a public 3D view. One command rebuilds
+A dashboard with five pages, a one-page memo, a project guide, and a public 3D view. One command rebuilds
 everything from the raw PDFs and checks that the 12 headline numbers in the memo and README still match the data.
 
 **[2:50] Close.**

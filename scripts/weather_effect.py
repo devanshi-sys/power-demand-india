@@ -22,16 +22,25 @@ OUT = ROOT / "reports" / "data"
 MIN_CDD_FOR_SLOPE = 60   # hottest month must reach >= 60 cooling degree days
 
 
+def seasonal_index(g: pd.DataFrame) -> pd.DataFrame:
+    """One entity's features_monthly rows, indexed by month -> columns index, cdd24, hdd18 (complete months only).
+
+    index = demand / centred 13-month moving average (1.00 = an average month for that year).
+    Also used by dashboard/app.py, so the chart and weather_effect.csv come from the same calculation.
+    """
+    # invalid months become gaps before smoothing, so they cannot distort the trend
+    s = g.demand_mw.where(g.source_valid).asfreq("MS")
+    trend = s.rolling(13, center=True, min_periods=10).mean()
+    idx = (s / trend).rename("index")
+    return pd.concat([idx, g.cdd24.asfreq("MS"), g.hdd18.asfreq("MS")], axis=1).dropna()
+
+
 def main() -> None:
     f = pd.read_parquet(ROOT / "data" / "processed" / "features_monthly.parquet")
     rows = []
     for e, g in f.groupby("entity"):
         g = g.set_index("month").sort_index()
-        # invalid months become gaps before smoothing, so they cannot distort the trend
-        s = g.demand_mw.where(g.source_valid).asfreq("MS")
-        trend = s.rolling(13, center=True, min_periods=10).mean()
-        idx = (s / trend).rename("index")
-        d = pd.concat([idx, g.cdd24.asfreq("MS"), g.hdd18.asfreq("MS")], axis=1).dropna()
+        d = seasonal_index(g)
         if len(d) < 36 or g.tmax_mean.isna().all():
             continue
         # a slope is only meaningful where the city regularly gets hot (else it divides by ~0)

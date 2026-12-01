@@ -546,7 +546,7 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <tr>
 <td>Dashboard</td>
 <td>http://127.0.0.1:4211</td>
-<td>Four pages: India overview, state explorer, forecast accuracy, summer 2027 watch list</td>
+<td>Five pages: India overview, state explorer, growth and seasons, forecast accuracy, summer 2027 watch list</td>
 </tr>
 <tr>
 <td>Memo</td>
@@ -560,8 +560,23 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </tr>
 <tr>
 <td>Betadoc site</td>
-<td><code>betadoc/index.html</code></td>
+<td>https://power-demand-betadoc.vercel.app</td>
 <td>A public page that tells the story of the project</td>
+</tr>
+<tr>
+<td>3D view</td>
+<td>https://power-demand-betadoc.vercel.app/power-3d.html</td>
+<td>A 3D scene. The 8 largest states are wind turbines. The 5 regions are trucks. The color shows the shortage.</td>
+</tr>
+<tr>
+<td>SQL queries</td>
+<td><code>sql/</code></td>
+<td>Ten analyses in SQL on a DuckDB database</td>
+</tr>
+<tr>
+<td>Pitch</td>
+<td><code>reports/pitch.md</code></td>
+<td>A 3-minute talk about the project, with answers to likely questions</td>
 </tr>
 <tr>
 <td>README</td>
@@ -572,7 +587,11 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </table>
 <h3>Dashboard checks</h3>
 <ul>
-<li>The Streamlit test tool shows 0 errors on all four pages.</li>
+<li>The Streamlit test tool shows 0 errors on all five pages.</li>
+<li><code>scripts/test_dashboard.py</code> opens the state page for each of the 35 states. It compares the numbers in the chart titles with their sources. The peak month must agree with SQL query 09. The heat correlation must agree with <code>weather_effect.csv</code>. The forecast errors must agree with <code>backtest_by_state.csv</code>. All 35 states pass.</li>
+<li>The state page shows the season of the state and the link between demand and heat. It also shows the forecast and the real demand.</li>
+<li>The page "Growth and seasons" shows a heat map of the demand in each month. It also shows the growth of each state.</li>
+<li>Each table has a button that downloads the data as a CSV file. Each page can show the SQL query for its numbers.</li>
 <li>A browser test at 1400 pixels shows 0 console errors and no cut numbers.</li>
 <li>PM2 keeps the dashboard on after a restart. It uses the windowless Python program.</li>
 <li>The dashboard has an optional PIN. The PIN is off on this computer. It must be on before a public release.</li>
@@ -592,6 +611,7 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <li>A browser test shows 0 console errors. On a phone width (390 pixels), the page does not move to the side.</li>
 </ul>
 <div class="caution">CAUTION: Do not publish the betadoc site or the dashboard without the owner's approval. Publication makes the project public.</div>
+<p>The owner approved the publication of the betadoc site and the 3D view. The dashboard stays on this computer.</p>
 <div style="break-inside: avoid"><h2>13. Pipeline</h2>
 <p>The pipeline moves the data through seven stages. All seven stages are complete.</p><div class="flow"><div class="stage"><b>1. Get</b><span>CEA PDFs + weather</span><em>raw files · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>2. Parse</b><span>read PDF tables</span><em>rows · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>3. Clean</b><span>names, shortage</span><em>clean table · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>4. Check</b><span>11 quality checks</span><em>11 of 11 pass · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>5. Features</b><span>weather per month</span><em>5,591 rows · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>6. Forecast</b><span>models, backtest</span><em>MAPE 5.7% · done</em></div><div class="arrow">&rarr;</div><div class="stage"><b>7. Present</b><span>dashboard, memo</span><em>betadoc · done</em></div></div></div>
 <table>
@@ -649,6 +669,25 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <td><span class="badge done">Done</span></td></tr>
 </tbody>
 </table>
+<h3>SQL layer</h3>
+<p>The SQL layer gives the same analyses in SQL. SQL is the usual language for data in companies.</p>
+<ul>
+<li><code>scripts/build_db.py</code> puts the clean tables into one DuckDB file, <code>data/power.duckdb</code>.</li>
+<li>The database has 4 tables: <code>peak_monthly</code>, <code>features_monthly</code>, <code>backtest_predictions</code> and <code>forecast_summer_2027</code>.</li>
+<li>It has 2 views. <code>valid_peak</code> keeps the valid months and adds the financial year and the shortage percent. <code>state_fy</code> has one row for each state in each financial year.</li>
+<li>The folder <code>sql/</code> has 10 queries. Queries 01 to 07 give the shortage tables, the summer 2027 watch list and the forecast errors.</li>
+<li>Query 08 gives the growth of the peak demand of each state. Telangana has the fastest growth: 10.47% each year from FY2016 to FY2026.</li>
+<li>Query 09 gives the peak month of each state. The peak month of Punjab is July. Its demand in July is 39.38% more than in its average month.</li>
+<li>Query 10 gives the demand of each state in each month. The dashboard uses it for the heat map.</li>
+<li>The forecasts stay in Python. SQL reads the forecast results.</li>
+</ul>
+<p><code>scripts/sql_check.py</code> compares the result of each query with the result from Python.</p>
+<ul>
+<li>All 10 queries agree with Python. The difference is not more than one unit in the last decimal place.</li>
+<li>The script then changes the data in a copy of the database two times. It must find each change.</li>
+<li>Change 1: one shortage value of Uttar Pradesh gets 500 MW more. Three queries find the change.</li>
+<li>Change 2: the forecast of Haryana gets 3,000 MW less. The watch-list query finds the change.</li>
+</ul>
 <h2>14. Workflow</h2>
 <h3>Procedure: build the data from the start</h3>
 <ol>
@@ -716,13 +755,13 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </tr>
 <tr>
 <td>P6 Shortage analysis</td>
-<td>Shortage by state, risk next summer</td>
-<td>2 of 2</td>
+<td>Shortage by state, risk next summer, SQL layer</td>
+<td>3 of 3</td>
 </tr>
 <tr>
 <td>P7 Presentation</td>
-<td>Dashboard, guide, memo</td>
-<td>3 of 3</td>
+<td>Dashboard, guide, memo, 3D view</td>
+<td>4 of 4</td>
 </tr>
 <tr>
 <td>P8 Publish and pitch</td>
@@ -731,14 +770,14 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </tr>
 </tbody>
 </table>
-<p>Total: 23 of 26 tasks done (88%). The phasedoc now has two more tasks for the betadoc.</p>
+<p>Total: 25 of 28 tasks done (89%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.</p>
 <h2>16. Open tasks</h2>
 <ol>
-<li>Choose where to publish the betadoc and the dashboard (owner).</li>
-<li>Publish the code on GitHub (owner).</li>
-<li>Practise the 3-minute pitch (owner).</li>
+<li>Practise the 3-minute pitch. Make sure that it takes less than 3 minutes 30 seconds (owner).</li>
+<li>Decide if the GitHub repository becomes public (owner). The private repository is https://github.com/devanshi-sys/power-demand-india.</li>
+<li>Decide if the dashboard becomes public with a PIN (owner).</li>
 </ol>
-<p>The full rebuild with <code>scripts/run_all.py</code> passed on 1 December 2026. All 12 checked numbers agree.</p>
+<p>The full rebuild with <code>scripts/run_all.py</code> passed on 1 December 2026. All 12 checked numbers agree. The rebuild also makes the DuckDB database and runs the SQL check.</p>
 <div class="caution">CAUTION: Close data files in Excel before you run the rebuild. Excel locks an open file, and the script cannot write it.</div>
 <h2>17. Main terms (glossary)</h2>
 <h3>Power terms</h3>
@@ -959,6 +998,22 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <tr>
 <td>Reconcile</td>
 <td>Compare the numbers in a document with the numbers in the data.</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Structured Query Language. A language that gets and calculates data from tables.</td>
+</tr>
+<tr>
+<td>DuckDB</td>
+<td>A database in one file. It runs SQL on this computer, without a server.</td>
+</tr>
+<tr>
+<td>View</td>
+<td>A saved SQL query. You can use it as a table.</td>
+</tr>
+<tr>
+<td>Window function</td>
+<td>A SQL function that uses near rows, for example the value of the previous year (<code>LAG</code>).</td>
 </tr>
 </tbody>
 </table>

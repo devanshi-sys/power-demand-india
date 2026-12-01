@@ -1,11 +1,11 @@
 {
   "_generated": "by plan.py from power-demand.db; do not edit (change state with plan.py)",
   "arc": "Power Demand India",
-  "updated": "2026-12-01T23:07:15",
+  "updated": "2026-12-01T23:52:17",
   "progress": {
-    "done": 24,
-    "total": 27,
-    "percent": 89
+    "done": 26,
+    "total": 29,
+    "percent": 90
   },
   "phases": [
     {
@@ -60,16 +60,16 @@
       "id": "P6",
       "title": "Shortage analysis",
       "state": "done",
-      "done": 2,
-      "total": 2,
+      "done": 3,
+      "total": 3,
       "percent": 100
     },
     {
       "id": "P7",
       "title": "Presentation",
       "state": "done",
-      "done": 4,
-      "total": 4,
+      "done": 5,
+      "total": 5,
       "percent": 100
     },
     {
@@ -94,8 +94,8 @@
     },
     "dashboard": {
       "state": "done",
-      "done": 2,
-      "total": 2
+      "done": 3,
+      "total": 3
     },
     "docs": {
       "state": "done",
@@ -129,8 +129,8 @@
     },
     "quality": {
       "state": "done",
-      "done": 2,
-      "total": 2
+      "done": 3,
+      "total": 3
     },
     "shortage": {
       "state": "done",
@@ -685,6 +685,24 @@
       ]
     },
     {
+      "id": "P6.1.3",
+      "parent": "P6.1",
+      "title": "SQL layer (DuckDB): the analyses as SQL queries, checked against pandas",
+      "acceptance": "scripts/build_db.py builds data/power.duckdb (peak_monthly, features_monthly, backtest_predictions, forecast_summer_2027 + views valid_peak, state_fy); scripts/sql_check.py: every sql/*.sql query returns the same rows and values as its pandas output (within one unit of the last published decimal), and a corrupted copy of the database makes it fail; run_all.py includes both steps and exits 0",
+      "component": "quality",
+      "status": "done",
+      "updated": "2026-12-01T23:20:11",
+      "done_at": "2026-12-01T23:20:11",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T23:20:11",
+          "kind": "evidence",
+          "text": "build_db.py: 6,911 / 5,756 / 4,624 / 207 rows, views state_fy, valid_peak; sql_check.py: 9/9 PASS (01-07 vs reports/data CSVs: 15, 523, 12, 35, 35, 4, 68 rows; 08 growth and 09 peak month vs pandas references: 35 rows each); mutations: UP Jun-2025 shortage +500 MW caught by 3 queries, Haryana forecast -3,000 MW caught by 05 (risk flips to 'within upper range', watch_list False); full run_all.py exit 0 with build_db + sql_check, reconcile 12/12"
+        }
+      ]
+    },
+    {
       "id": "P7",
       "parent": "",
       "title": "Presentation",
@@ -787,6 +805,24 @@
           "at": "2026-12-01T22:56:03",
           "kind": "note",
           "text": "Two bugs in the third-party data-world-3d skill: spec-schema.md says health.range is [worst, mid, best] but engine.js and build_world.py use ascending [lo, mid, hi]; smoke_test.mjs imports a raw Windows path (ERR_UNSUPPORTED_ESM_URL_SCHEME). Skill files left unchanged; smoke test run from a patched scratch copy. Not checked: phone width, clicking each card by hand (scene auto-orbits)."
+        }
+      ]
+    },
+    {
+      "id": "P7.1.5",
+      "parent": "P7.1",
+      "title": "Dashboard v2: Growth & seasonality page, richer State explorer, readable tables, CSV downloads, Show SQL",
+      "acceptance": "scripts/test_dashboard.py: AppTest opens all 5 pages and the State explorer for every state with 0 exceptions; chart-title numbers equal their sources (peak month = sql/09, heat correlation = weather_effect.csv r_cdd, 6-month errors = backtest_by_state.csv, growth = sql/08); sql/10 heatmap query passes sql_check; PM2 dashboard restarted, browser walk with 0 console errors and every metric value fits its box",
+      "component": "dashboard",
+      "status": "done",
+      "updated": "2026-12-01T23:52:17",
+      "done_at": "2026-12-01T23:52:17",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-01T23:52:17",
+          "kind": "evidence",
+          "text": "scripts/test_dashboard.py exit 0: 5 tabs, 10 charts on first run, 4 Show SQL expanders, 7 download buttons; 35 states tested, heat r checked 34 (Sikkim: no hot days, NaN handled), backtest checked 34; first run FAILED on Sikkim ('correlation nan' in title) -> product fixed; sql_check 10/10 incl. 10_seasonal_profile (420 rows) + 2/2 corruptions caught; weather_effect.py refactor (seasonal_index) leaves weather_effect.csv byte-identical; pm2 restart -> /_stcore/health 200; agent-browser: 0 console errors, 0 stException, 15/15 metric values fit (after shortening DNH & DD)"
         }
       ]
     },

@@ -103,6 +103,37 @@ list**: states that need a new record **and** already failed to meet demand by â
 | Bihar, Jharkhand, Uttarakhand, Kerala, Chhattisgarh | +52 to +301 MW | 1â€“8% of peak |
 | Puducherry, Manipur, Nagaland, Andaman & Nicobar, Tripura | small UTs and NE states | |
 
+## SQL layer (DuckDB)
+
+`scripts/build_db.py` loads the clean tables into `data/power.duckdb`: `peak_monthly`, `features_monthly`,
+`backtest_predictions` and `forecast_summer_2027`. `sql/00_views.sql` adds two shared views: `valid_peak`
+(valid months with financial year and shortage %) and `state_fy` (one row per state per year).
+The forecasts themselves stay in Python; SQL reads their outputs.
+
+| Query | Question it answers | SQL used |
+|---|---|---|
+| `sql/01_national_shortage_fy.sql` | How fast did the national power gap close? | `GROUP BY`, `FILTER` |
+| `sql/02_state_shortage_fy.sql` | Each state's peak and shortage per year | view |
+| `sql/03_shortage_by_month_of_year.sql` | In which months do states fall short? | window `SUM() OVER ()` |
+| `sql/04_top_states_then_vs_now.sql` | Who improved since FY2014-16, who got worse? | CTEs, `LEFT JOIN` |
+| `sql/05_risk_summer_2027.sql` | Which states need a new record next summer (watch list)? | CTEs, `CASE`, joins |
+| `sql/06_backtest_metrics.sql` | How accurate is the forecast, and how good are its ranges? | aggregates |
+| `sql/07_backtest_by_state.sql` | In which states does the model beat the baseline? | aggregates |
+| `sql/08_state_peak_growth.sql` | Which states' peaks grow fastest? | `LAG`, `RANK`, `pow` |
+| `sql/09_seasonal_peak_month.sql` | Which month is each state's peak, and how sharp is it? | `arg_max` |
+| `sql/10_seasonal_profile.sql` | Each state's demand in each month vs its average month (dashboard heatmap) | window `AVG() OVER (PARTITION BY)` |
+
+New findings from the SQL (queries 08 and 09):
+- Telangana's yearly peak grew fastest: 10.47% a year from FY2016 to FY2026 (Bihar 8.69%, Jharkhand 7.39%).
+  Meghalaya is the only state whose peak shrank (-0.67% a year).
+- Punjab has the sharpest peak: its July demand is 39.38% above its average month (Chandigarh 31.17%, Delhi 29.59%).
+  Maharashtra's demand is flat across the year: its peak month (April) is only 5.02% above average.
+
+**Checked, not trusted:** `scripts/sql_check.py` runs every query and compares it with the pandas output
+(01-07 against the CSVs in `reports/data/`, 08-10 against a pandas reference). All 10 match, to within one unit
+of the last published decimal. It then corrupts a copy of the database twice (one state-month shortage
++500 MW; one state's forecast -3,000 MW) and requires the check to fail; both corruptions are caught.
+
 ## Pipeline
 
 ```
@@ -116,8 +147,12 @@ scripts/build_features.py monthly weather features (CDD, HDD, temperatures, rain
 scripts/weather_effect.py how strongly each state's demand follows heat or cold
 scripts/forecast.py       baseline vs model backtest, intervals, summer 2027 forecast
 scripts/shortage.py       shortage history by state/FY and the summer 2027 watch list
+scripts/build_db.py       load the clean tables into DuckDB (data/power.duckdb) + shared views
+scripts/sql_check.py      every sql/*.sql query = its pandas result; corruptions must be caught
+sql/                      the analyses in SQL (see "SQL layer")
 scripts/run_all.py        rebuild everything + check every headline number in memo/README
-dashboard/app.py          Streamlit dashboard (4 pages; optional DEMO_PIN access gate)
+dashboard/app.py          Streamlit dashboard (5 pages, CSV downloads, 'Show SQL'; optional DEMO_PIN access gate)
+scripts/test_dashboard.py AppTest of every state page; chart-title numbers checked against their sources
 betadoc/index.html        public-facing story page with real dashboard screenshots
 scripts/make_guide_pdf.py renders reports/project_guide_ste.md to PDF
 ```
@@ -132,6 +167,7 @@ python -m venv .venv && .venv/Scripts/pip install pandas pyarrow duckdb requests
 .venv/Scripts/python scripts/clean_cea.py
 .venv/Scripts/python scripts/check_data.py
 .venv/Scripts/python scripts/mutation_test.py
+.venv/Scripts/python scripts/run_all.py           # full rebuild from the PDFs, incl. build_db.py + sql_check.py, then reconcile
 ```
 
 ## Limitations
