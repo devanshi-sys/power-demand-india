@@ -176,6 +176,17 @@ python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 .venv/Scripts/python scripts/run_all.py           # full rebuild from the PDFs, incl. build_db.py + sql_check.py, then reconcile
 ```
 
+### 3D view
+
+The 3D page is already built and included in this repo: `world/power-3d.html`
+(the public copy is `betadoc/power-3d.html`), so it works without any setup.
+Rebuilding it needs the third-party data-world-3d skill, which is not part of
+this repo; place it at `data-world-3d/data-world-3d/` and run:
+
+```bash
+.venv/Scripts/python scripts/build_world_page.py
+```
+
 ## Limitations
 
 - One city represents each state's weather; large states have several climates.
