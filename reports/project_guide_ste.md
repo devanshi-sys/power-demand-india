@@ -324,15 +324,29 @@ The SQL layer gives the same analyses in SQL. SQL is the usual language for data
 ### Procedure: build the data from the start
 
 1. Make a Python virtual environment in the project folder.
-2. Run `scripts/fetch_cea.py` to download the CEA PDFs.
-3. Make sure that the script shows "165/166 files ok".
-4. Run `scripts/fetch_weather.py` to download the weather.
-5. If the weather service shows error 429, let the script wait. It tries again.
-6. Run `scripts/parse_cea.py` to read the PDFs.
-7. Run `scripts/clean_cea.py` to make the clean table.
-8. Make sure that the script shows "printed-gap check failures: 0".
-9. Run `scripts/check_data.py`. Make sure that the script shows "11/11 checks passed".
-10. If a check fails, stop. Examine the data before you continue.
+2. Install the packages with `pip install -r requirements.txt`.
+3. Run `scripts/fetch_cea.py` to download the CEA PDFs.
+4. Make sure that the script shows "165/166 files ok".
+5. Run `scripts/fetch_weather.py` to download the weather.
+6. If the weather service shows error 429, let the script wait. It tries again.
+7. Run `scripts/parse_cea.py` to read the PDFs.
+8. Run `scripts/clean_cea.py` to make the clean table.
+9. Make sure that the script shows "printed-gap check failures: 0".
+10. Run `scripts/check_data.py`. Make sure that the script shows "11/11 checks passed".
+11. If a check fails, stop. Examine the data before you continue.
+
+The file `requirements.txt` has the 9 packages that the code uses. Each package has a fixed version.
+A test on 3 December 2026 used a new, empty environment. The installation from `requirements.txt` was correct. `scripts/sql_check.py` then showed 10 of 10 queries correct.
+
+### Procedure: rebuild the 3D view
+
+The repository has the finished 3D page. You need this procedure only to make the page again.
+
+1. Get the third-party skill data-world-3d. The repository does not include it.
+2. Put the skill in the folder `data-world-3d/data-world-3d/`.
+3. Run `scripts/build_world_data.py`. The script writes `world/power_rows.csv`.
+4. Run `scripts/build_world_page.py`. The script writes `world/power-3d.html` and a copy in `betadoc/`.
+5. Open the page in a browser. Make sure that the panel "How to read this scene" is on the page.
 
 CAUTION: Do not click a cookie choice for the owner on a website. The owner makes that choice.
 
@@ -358,10 +372,10 @@ The phasedoc is the tracking page of the project at http://127.0.0.1:6804. Each 
 | P4 Features | Weather features, weather effect | 2 of 2 |
 | P5 Forecasting | Baseline, model, ranges, next summer | 4 of 4 |
 | P6 Shortage analysis | Shortage by state, risk next summer, SQL layer | 3 of 3 |
-| P7 Presentation | Dashboard, guide, memo, 3D view | 4 of 4 |
+| P7 Presentation | Dashboard, guide, memo, 3D view, dashboard update, simple-language pages | 6 of 6 |
 | P8 Publish and pitch | GitHub, pitch, betadoc site, publication | 1 of 4 |
 
-Total: 25 of 28 tasks done (89%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.
+Total: 27 of 30 tasks done (90%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.
 
 ## 16. Open tasks
 
@@ -372,6 +386,30 @@ Total: 25 of 28 tasks done (89%). Three tasks have only partial completion. The 
 The full rebuild with `scripts/run_all.py` passed on 1 December 2026. All 12 checked numbers agree. The rebuild also makes the DuckDB database and runs the SQL check.
 
 CAUTION: Close data files in Excel before you run the rebuild. Excel locks an open file, and the script cannot write it.
+
+### Gap analysis and improvement plan
+
+A gap analysis on 3 December 2026 compared the project with the needs of data jobs. It found 14 gaps.
+The owner does the improvement work. Claude gives the steps and examines each result.
+
+| Step | Gap | Why it is important | Status |
+|---|---|---|---|
+| 1 | Changes not in GitHub | The live site was newer than the repository | Done: commit `37ac3a6` |
+| 2 | No fixed package versions | A new package version can stop the code | Done: `requirements.txt`, commit `6504cbd` |
+| 3 | 3D build needs a skill that is not in the repository | A reader cannot make the 3D page again | Done: README note, commit `57bcd91` |
+| 4 | No test of the watch-list rule on past summers | The rule is the main business result | Next: `scripts/backtest_watchlist.py` |
+| 5 | Forecast ranges are too wide | 88.4% of values are in the 80% range | Open |
+| 6 | Only one type of forecast model | Data science jobs expect a standard model for comparison | Open |
+| 7 | No business cost of the gaps | Business analyst jobs expect business results | Open |
+| 8 | No automatic tests on each change | Errors can go into the repository | Open |
+| 9 | Repository and dashboard are private | Recruiters cannot see the work | Owner decision |
+| 10 | No data on power plant capacity | The project cannot forecast real shortages | Open, large |
+| 11 | Monthly data only | The data does not show the hour of the peak | Open, large |
+| 12 | No monthly data update | The data stops at October 2026 | Open |
+| 13 | No Power BI or Tableau version | Many analyst jobs ask for these tools | Open |
+| 14 | Pitch not practised | The pitch is not ready for an interview | Owner |
+
+Step 4 applies the watch-list rule as of October 2023, 2024 and 2025. It uses only the data from before each date. It then compares the result with the real shortfalls in the next April to June.
 
 ## 17. Main terms (glossary)
 
@@ -436,6 +474,8 @@ CAUTION: Close data files in Excel before you run the rebuild. Excel locks an op
 | Betadoc | A public web page that tells the story of a project and links to the live demo. |
 | SCQA | Situation, Complication, Question, Answer. A structure for a memo. |
 | Reconcile | Compare the numbers in a document with the numbers in the data. |
+| requirements.txt | A file with the list of packages and their versions. pip installs the packages from it. |
+| Gap analysis | A comparison of the current state with the necessary state. It shows what is missing. |
 | SQL | Structured Query Language. A language that gets and calculates data from tables. |
 | DuckDB | A database in one file. It runs SQL on this computer, without a server. |
 | View | A saved SQL query. You can use it as a table. |

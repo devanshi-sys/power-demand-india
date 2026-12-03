@@ -699,6 +699,7 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <h3>Procedure: build the data from the start</h3>
 <ol>
 <li>Make a Python virtual environment in the project folder.</li>
+<li>Install the packages with <code>pip install -r requirements.txt</code>.</li>
 <li>Run <code>scripts/fetch_cea.py</code> to download the CEA PDFs.</li>
 <li>Make sure that the script shows "165/166 files ok".</li>
 <li>Run <code>scripts/fetch_weather.py</code> to download the weather.</li>
@@ -708,6 +709,17 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <li>Make sure that the script shows "printed-gap check failures: 0".</li>
 <li>Run <code>scripts/check_data.py</code>. Make sure that the script shows "11/11 checks passed".</li>
 <li>If a check fails, stop. Examine the data before you continue.</li>
+</ol>
+<p>The file <code>requirements.txt</code> has the 9 packages that the code uses. Each package has a fixed version.
+A test on 3 December 2026 used a new, empty environment. The installation from <code>requirements.txt</code> was correct. <code>scripts/sql_check.py</code> then showed 10 of 10 queries correct.</p>
+<h3>Procedure: rebuild the 3D view</h3>
+<p>The repository has the finished 3D page. You need this procedure only to make the page again.</p>
+<ol>
+<li>Get the third-party skill data-world-3d. The repository does not include it.</li>
+<li>Put the skill in the folder <code>data-world-3d/data-world-3d/</code>.</li>
+<li>Run <code>scripts/build_world_data.py</code>. The script writes <code>world/power_rows.csv</code>.</li>
+<li>Run <code>scripts/build_world_page.py</code>. The script writes <code>world/power-3d.html</code> and a copy in <code>betadoc/</code>.</li>
+<li>Open the page in a browser. Make sure that the panel "How to read this scene" is on the page.</li>
 </ol>
 <div class="caution">CAUTION: Do not click a cookie choice for the owner on a website. The owner makes that choice.</div>
 <h3>Procedure: the work cycle for each question</h3>
@@ -767,8 +779,8 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </tr>
 <tr>
 <td>P7 Presentation</td>
-<td>Dashboard, guide, memo, 3D view</td>
-<td>4 of 4</td>
+<td>Dashboard, guide, memo, 3D view, dashboard update, simple-language pages</td>
+<td>6 of 6</td>
 </tr>
 <tr>
 <td>P8 Publish and pitch</td>
@@ -777,7 +789,7 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </tr>
 </tbody>
 </table>
-<p>Total: 25 of 28 tasks done (89%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.</p>
+<p>Total: 27 of 30 tasks done (90%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.</p>
 <h2>16. Open tasks</h2>
 <ol>
 <li>Practise the 3-minute pitch. Make sure that it takes less than 3 minutes 30 seconds (owner).</li>
@@ -786,6 +798,106 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </ol>
 <p>The full rebuild with <code>scripts/run_all.py</code> passed on 1 December 2026. All 12 checked numbers agree. The rebuild also makes the DuckDB database and runs the SQL check.</p>
 <div class="caution">CAUTION: Close data files in Excel before you run the rebuild. Excel locks an open file, and the script cannot write it.</div>
+<h3>Gap analysis and improvement plan</h3>
+<p>A gap analysis on 3 December 2026 compared the project with the needs of data jobs. It found 14 gaps.
+The owner does the improvement work. Claude gives the steps and examines each result.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Gap</th>
+<th>Why it is important</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Changes not in GitHub</td>
+<td>The live site was newer than the repository</td>
+<td>Done: commit <code>37ac3a6</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>No fixed package versions</td>
+<td>A new package version can stop the code</td>
+<td>Done: <code>requirements.txt</code>, commit <code>6504cbd</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3D build needs a skill that is not in the repository</td>
+<td>A reader cannot make the 3D page again</td>
+<td>Done: README note, commit <code>57bcd91</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>No test of the watch-list rule on past summers</td>
+<td>The rule is the main business result</td>
+<td>Next: <code>scripts/backtest_watchlist.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Forecast ranges are too wide</td>
+<td>88.4% of values are in the 80% range</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Only one type of forecast model</td>
+<td>Data science jobs expect a standard model for comparison</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>7</td>
+<td>No business cost of the gaps</td>
+<td>Business analyst jobs expect business results</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>8</td>
+<td>No automatic tests on each change</td>
+<td>Errors can go into the repository</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Repository and dashboard are private</td>
+<td>Recruiters cannot see the work</td>
+<td>Owner decision</td>
+</tr>
+<tr>
+<td>10</td>
+<td>No data on power plant capacity</td>
+<td>The project cannot forecast real shortages</td>
+<td>Open, large</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Monthly data only</td>
+<td>The data does not show the hour of the peak</td>
+<td>Open, large</td>
+</tr>
+<tr>
+<td>12</td>
+<td>No monthly data update</td>
+<td>The data stops at October 2026</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>13</td>
+<td>No Power BI or Tableau version</td>
+<td>Many analyst jobs ask for these tools</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Pitch not practised</td>
+<td>The pitch is not ready for an interview</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table>
+<p>Step 4 applies the watch-list rule as of October 2023, 2024 and 2025. It uses only the data from before each date. It then compares the result with the real shortfalls in the next April to June.</p>
 <h2>17. Main terms (glossary)</h2>
 <h3>Power terms</h3>
 <table>
@@ -1005,6 +1117,14 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <tr>
 <td>Reconcile</td>
 <td>Compare the numbers in a document with the numbers in the data.</td>
+</tr>
+<tr>
+<td>requirements.txt</td>
+<td>A file with the list of packages and their versions. pip installs the packages from it.</td>
+</tr>
+<tr>
+<td>Gap analysis</td>
+<td>A comparison of the current state with the necessary state. It shows what is missing.</td>
 </tr>
 <tr>
 <td>SQL</td>
