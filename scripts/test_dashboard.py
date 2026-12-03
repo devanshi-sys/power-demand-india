@@ -1,6 +1,6 @@
 """AppTest every state in the State explorer and check chart-title numbers against their sources.
 
-Checks: seasonal peak month = sql/09, heat correlation = reports/data/weather_effect.csv (r_cdd),
+Checks: seasonal peak month = sql/09, heat 'link strength' = reports/data/weather_effect.csv (r_cdd),
 backtest errors = reports/data/backtest_by_state.csv (6 months ahead), growth title = sql/08.
 Needs data/power.duckdb (scripts/build_db.py). Exit 0 = every state passes.
 Run:  .venv/Scripts/python scripts/test_dashboard.py
@@ -25,7 +25,7 @@ def titles(at):
     for el in at.get("plotly_chart"):
         spec = json.loads(el.proto.spec)
         t = spec.get("layout", {}).get("title", {})
-        out.append(t.get("text", "") if isinstance(t, dict) else str(t))
+        out.append((t.get("text", "") if isinstance(t, dict) else str(t)).replace("<br>", " "))
     return out
 
 
@@ -34,7 +34,7 @@ assert not at.exception, at.exception
 tabs = [t.label for t in at.tabs]
 print("tabs:", tabs)
 T = titles(at)
-print(f"charts on first run: {len(T)}; sql expanders: {sum(1 for x in at.expander if x.label == 'Show SQL')}; "
+print(f"charts on first run: {len(T)}; analyst expanders: {sum(1 for x in at.expander if x.label.startswith('For analysts'))}; "
       f"downloads: {len(at.get('download_button'))}")
 growth_title = [t for t in T if "grows fastest" in t][0]
 assert f"+{g.iloc[0].cagr_fy2016_26_pct:.1f}%" in growth_title and g.iloc[0].entity in growth_title, growth_title
@@ -47,24 +47,24 @@ for e in states:
         fails.append(f"{e}: exception {at.exception}"); continue
     T = titles(at)
     # seasonal peak month = query 09
-    st_t = [t for t in T if " peaks in " in t]
-    exp = f"{e} peaks in {MONTHS[int(pk.loc[e, 'peak_moy']) - 1]}: {pk.loc[e, 'peak_above_avg_pct']:+.1f}%"
+    st_t = [t for t in T if " needs the most power in " in t]
+    exp = f"{e} needs the most power in {MONTHS[int(pk.loc[e, 'peak_moy']) - 1]}: {pk.loc[e, 'peak_above_avg_pct']:.1f}% more"
     if not st_t or not st_t[0].startswith(exp):
         fails.append(f"{e}: season title {st_t} expected {exp}")
     # heat correlation = weather_effect.csv
-    hc = [t for t in T if t.startswith("Demand vs heat")]
+    hc = [t for t in T if t.startswith("Do hotter months need more power?")]
     if e in w.index and pd.isna(w.loc[e, "r_cdd"]):
-        if not hc or "no hot days" not in hc[0]:
+        if not hc or "No hot days" not in hc[0]:
             fails.append(f"{e}: heat title {hc} expected the 'no hot days' text (r_cdd is NaN)")
     elif e in w.index:
-        m = re.search(r"correlation (-?\d\.\d\d)", hc[0]) if hc else None
+        m = re.search(r"Link strength (-?\d\.\d\d)", hc[0]) if hc else None
         if not m or abs(float(m.group(1)) - w.loc[e, "r_cdd"]) > 0.005:
             fails.append(f"{e}: heat title {hc} expected r={w.loc[e, 'r_cdd']}")
     # backtest = backtest_by_state.csv
-    bt = [t for t in T if t.startswith("6 months ahead in")]
+    bt = [t for t in T if t.startswith("Testing the forecast in")]
     if e in bs.index:
         a = bs.loc[e]
-        exp = f"model error {a.mape_model:.2f}% vs baseline {a.mape_baseline:.2f}%"
+        exp = f"off by {a.mape_model:.2f}% on average (simple guess: {a.mape_baseline:.2f}%)"
         if not bt or exp not in bt[0]:
             fails.append(f"{e}: backtest title {bt} expected {exp}")
     elif bt:

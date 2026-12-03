@@ -546,7 +546,7 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <tr>
 <td>Dashboard</td>
 <td>http://127.0.0.1:4211</td>
-<td>Five pages: India overview, state explorer, growth and seasons, forecast accuracy, summer 2027 watch list</td>
+<td>Six pages: start here, India overview, state explorer, growth and seasons, forecast accuracy, summer 2027 watch list</td>
 </tr>
 <tr>
 <td>Memo</td>
@@ -566,7 +566,12 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 <tr>
 <td>3D view</td>
 <td>https://power-demand-betadoc.vercel.app/power-3d.html</td>
-<td>A 3D scene. The 8 largest states are wind turbines. The 5 regions are trucks. The color shows the shortage.</td>
+<td>A 3D scene. The 8 largest states are wind turbines. The 5 regions are trucks. The color shows the shortage. A panel tells how to read the scene.</td>
+</tr>
+<tr>
+<td>Plain summary</td>
+<td><code>reports/plain_explainer.pdf</code></td>
+<td>One page for readers without technical knowledge</td>
 </tr>
 <tr>
 <td>SQL queries</td>
@@ -587,7 +592,9 @@ ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
 </table>
 <h3>Dashboard checks</h3>
 <ul>
-<li>The Streamlit test tool shows 0 errors on all five pages.</li>
+<li>The Streamlit test tool shows 0 errors on all six pages.</li>
+<li>The first page, "Start here", gives the short answer in simple words. A word list on the left explains the terms.</li>
+<li>Each chart has a note "What this means". The method and the SQL are in a box "For analysts".</li>
 <li><code>scripts/test_dashboard.py</code> opens the state page for each of the 35 states. It compares the numbers in the chart titles with their sources. The peak month must agree with SQL query 09. The heat correlation must agree with <code>weather_effect.csv</code>. The forecast errors must agree with <code>backtest_by_state.csv</code>. All 35 states pass.</li>
 <li>The state page shows the season of the state and the link between demand and heat. It also shows the forecast and the real demand.</li>
 <li>The page "Growth and seasons" shows a heat map of the demand in each month. It also shows the growth of each state.</li>

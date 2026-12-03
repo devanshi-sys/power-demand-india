@@ -243,18 +243,21 @@ CAUTION: Do not call a state on the watch list a certain shortage. The list show
 
 | Output | Place | Purpose |
 |---|---|---|
-| Dashboard | http://127.0.0.1:4211 | Five pages: India overview, state explorer, growth and seasons, forecast accuracy, summer 2027 watch list |
+| Dashboard | http://127.0.0.1:4211 | Six pages: start here, India overview, state explorer, growth and seasons, forecast accuracy, summer 2027 watch list |
 | Memo | `reports/memo.md` | One page for a manager in SCQA form, with an action table |
 | Number check | `scripts/run_all.py` | Rebuilds all and compares 12 numbers in the memo and the README with the data |
 | Betadoc site | https://power-demand-betadoc.vercel.app | A public page that tells the story of the project |
-| 3D view | https://power-demand-betadoc.vercel.app/power-3d.html | A 3D scene. The 8 largest states are wind turbines. The 5 regions are trucks. The color shows the shortage. |
+| 3D view | https://power-demand-betadoc.vercel.app/power-3d.html | A 3D scene. The 8 largest states are wind turbines. The 5 regions are trucks. The color shows the shortage. A panel tells how to read the scene. |
+| Plain summary | `reports/plain_explainer.pdf` | One page for readers without technical knowledge |
 | SQL queries | `sql/` | Ten analyses in SQL on a DuckDB database |
 | Pitch | `reports/pitch.md` | A 3-minute talk about the project, with answers to likely questions |
 | README | `README.md` | Sources, gaps, results and the steps to repeat the work |
 
 ### Dashboard checks
 
-- The Streamlit test tool shows 0 errors on all five pages.
+- The Streamlit test tool shows 0 errors on all six pages.
+- The first page, "Start here", gives the short answer in simple words. A word list on the left explains the terms.
+- Each chart has a note "What this means". The method and the SQL are in a box "For analysts".
 - `scripts/test_dashboard.py` opens the state page for each of the 35 states. It compares the numbers in the chart titles with their sources. The peak month must agree with SQL query 09. The heat correlation must agree with `weather_effect.csv`. The forecast errors must agree with `backtest_by_state.csv`. All 35 states pass.
 - The state page shows the season of the state and the link between demand and heat. It also shows the forecast and the real demand.
 - The page "Growth and seasons" shows a heat map of the demand in each month. It also shows the growth of each state.

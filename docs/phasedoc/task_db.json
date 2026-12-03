@@ -1,10 +1,10 @@
 {
   "_generated": "by plan.py from power-demand.db; do not edit (change state with plan.py)",
   "arc": "Power Demand India",
-  "updated": "2026-12-01T23:52:17",
+  "updated": "2026-12-02T00:28:34",
   "progress": {
-    "done": 26,
-    "total": 29,
+    "done": 27,
+    "total": 30,
     "percent": 90
   },
   "phases": [
@@ -68,8 +68,8 @@
       "id": "P7",
       "title": "Presentation",
       "state": "done",
-      "done": 5,
-      "total": 5,
+      "done": 6,
+      "total": 6,
       "percent": 100
     },
     {
@@ -94,8 +94,8 @@
     },
     "dashboard": {
       "state": "done",
-      "done": 3,
-      "total": 3
+      "done": 4,
+      "total": 4
     },
     "docs": {
       "state": "done",
@@ -823,6 +823,24 @@
           "at": "2026-12-01T23:52:17",
           "kind": "evidence",
           "text": "scripts/test_dashboard.py exit 0: 5 tabs, 10 charts on first run, 4 Show SQL expanders, 7 download buttons; 35 states tested, heat r checked 34 (Sikkim: no hot days, NaN handled), backtest checked 34; first run FAILED on Sikkim ('correlation nan' in title) -> product fixed; sql_check 10/10 incl. 10_seasonal_profile (420 rows) + 2/2 corruptions caught; weather_effect.py refactor (seasonal_index) leaves weather_effect.csv byte-identical; pm2 restart -> /_stcore/health 200; agent-browser: 0 console errors, 0 stException, 15/15 metric values fit (after shortening DNH & DD)"
+        }
+      ]
+    },
+    {
+      "id": "P7.1.6",
+      "parent": "P7.1",
+      "title": "Plain-language layer for non-technical readers: dashboard, 3D view, betadoc, one-page summary",
+      "acceptance": "dashboard: 'Start here' page, word list, a 'What this means' note under each chart with numbers computed at run time, method in 'For analysts'; scripts/test_dashboard.py passes all 35 states with the new titles and fails on a deliberate mutation; 3D view has a 'How to read this scene' panel (smoke test OK, phone width no side-scroll, close/reopen works); reports/plain_explainer.pdf is one page and every number in it is checked against the data; betadoc rewritten in plain words with current screenshots, both themes and 390 px render with 0 console errors",
+      "component": "dashboard",
+      "status": "done",
+      "updated": "2026-12-02T00:28:34",
+      "done_at": "2026-12-02T00:28:34",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-02T00:28:34",
+          "kind": "evidence",
+          "text": "test_dashboard.py exit 0 (6 tabs, 35 states, heat 34, backtest 34, 5 analyst expanders, 7 downloads); mutation r+0.05 in heat title -> FAIL on Andaman & Nicobar (0.13 vs 0.08), reverted; agent-browser: 0 exceptions, 0 console errors, all metric values and deltas fit; build_world_page.py -> smoke OK 35 clickable, 390 px width 390, subtitle hidden on phone, panel close/reopen OK; plain_explainer: 16/16 numbers PASS vs CSV/parquet/DuckDB, 1 PDF page; betadoc local: 3 new 1400 px screenshots, PDF + 3D links 200, light + dark themes, 390 px no overflow, 0 errors. Found and fixed: pitch hook called 249,856 MW (May 2024) the record; data shows 270,832 MW (May 2026). Removed two unsupported claims (water pumps driven by heat; peak hour 'afternoon or evening')."
         }
       ]
     },

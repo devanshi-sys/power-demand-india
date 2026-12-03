@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Will India have enough electricity next summer?</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; font-size: 10.2pt; line-height: 1.5; }
+h1 { font-size: 20pt; color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 6px; margin: 0 0 4px; }
+h2 { font-size: 13.5pt; color: #1d4ed8; margin: 20px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; break-after: avoid; }
+h3 { font-size: 11pt; color: #0f172a; margin: 14px 0 4px; break-after: avoid; }
+p { margin: 5px 0; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.2pt; }
+tr { break-inside: avoid; }
+th { background: #eff6ff; color: #1e3a8a; text-align: left; padding: 5px 7px; border: 1px solid #cbd5e1; }
+td { padding: 4px 7px; border: 1px solid #e2e8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+td:first-child { font-weight: 600; }
+code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; font-size: 8.8pt; }
+ol, ul { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 8.4pt; font-weight: 600; }
+.done { background: #dcfce7; color: #166534; } .part { background: #fef9c3; color: #854d0e; } .todo { background: #fee2e2; color: #991b1b; }
+.caution { border-left: 4px solid #d97706; background: #fffbeb; padding: 6px 10px; margin: 8px 0; }
+.flow { display: flex; gap: 3px; margin: 10px 0 12px; break-inside: avoid; }
+.stage { flex: 1; border: 1.5px solid #2563eb; border-radius: 7px; padding: 6px 3px; text-align: center; background: #eff6ff;
+         font-size: 8.2pt; display: flex; flex-direction: column; gap: 2px; }
+.stage b { color: #1e3a8a; } .stage em { color: #475569; font-style: normal; font-size: 7.8pt; }
+.stage.open { border-style: dashed; border-color: #dc2626; background: #fef2f2; } .stage.open b { color: #991b1b; }
+.arrow { align-self: center; color: #2563eb; font-weight: 700; }
+.meta { color: #64748b; font-size: 9pt; }
+</style></head><body><h1>Will India have enough electricity next summer?</h1>
+<h2>The question</h2>
+<p>Every state in India must have enough electricity at its <strong>busiest moment</strong>, the "rush hour" of power use.
+A road must be wide enough for rush hour, not for an average day. The power
+grid is the same: if the busiest moment needs more power than the grid can deliver, people get power cuts.
+So I asked: <strong>will each state have enough power at its busiest moment next summer (2027)?</strong></p>
+<h2>What I used</h2>
+<ul>
+<li><strong>165 monthly government reports</strong> (Central Electricity Authority, January 2013 to October 2026). For every
+  state they show how much power was needed at the busiest moment, and how much was actually delivered.</li>
+<li><strong>Daily weather</strong> for each state, because hot weather means more air conditioners and fans.</li>
+</ul>
+<p>I wrote programs that read every PDF table, clean it and check it: my totals for India match the official
+records of 2023 and 2024. One report (April 2021) was wrong at the source, so I left it out instead of guessing.</p>
+<h2>What I found</h2>
+<ol>
+<li><strong>India needs about twice as much power as before.</strong> At its busiest moment the country needed 135.9 GW in
+   2013-14, and a record 270.8 GW in May 2026 (1 GW = 1,000 MW).</li>
+<li><strong>Power cuts at busy times have almost disappeared.</strong> In 2013-14, about 5 in every 100 units of power needed at
+   peak times were not delivered. In 2024-25, it was about 3 in every 10,000.</li>
+<li><strong>Heat matters, but not everywhere.</strong> In Delhi, hotter months clearly need more power (a link strength of 0.88,
+   where 1 is a perfect link). Punjab needs 39% more power in July than in a normal month. Some hill states
+   need the most power in winter instead.</li>
+<li><strong>Some states grow very fast.</strong> Telangana's need at its busiest moment grew by about 10.5% every year since
+   2015-16, about twice as fast as India as a whole.</li>
+</ol>
+<h2>The forecast, and how I know it works</h2>
+<p>I built a forecast for every state, then <strong>tested it on 2024 to 2026 as if I did not know the answer</strong>. Six
+months ahead, it was off by 5.7% on average. A simple guess (last year plus the usual growth) was off by 6.7%.
+My forecast did better in 29 of 34 states. I also give a likely range for each forecast, and I say openly that
+these ranges are a little too wide.</p>
+<h2>States to watch in summer 2027</h2>
+<p><strong>13 states</strong> are on my watch list. Next summer they are expected to need more power than they have ever been
+supplied, <strong>and</strong> they already ran short in the last three years. The biggest is <strong>Uttar Pradesh</strong>: it may need
+2,144 MW more than its record (3,520 MW if the summer is very hot).</p>
+<p><strong>What this cannot tell you:</strong> the reports do not show new power plants. So "needs more power than ever" is a
+warning sign for planners, not a prediction of power cuts.</p>
+<p><strong>See it yourself:</strong> project page https://power-demand-betadoc.vercel.app and the 3D view (click the turbines and
+trucks) https://power-demand-betadoc.vercel.app/power-3d.html</p></body></html>

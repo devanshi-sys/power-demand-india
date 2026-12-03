@@ -3,8 +3,9 @@
 Columns: State, Region, Period, Summer 2027 status, month, demand_mw, met_mw, shortage_mw.
 - Region: taken from CEA's own PDFs (each state is listed above its region's total row), not typed in.
 - Period: financial-year buckets 2013-16, 2017-20, 2021-23, 2024-27 (FY2027 partial: Apr-Oct 2026).
-- Summer 2027 status: from reports/data/risk_summer_2027.csv (watch list / needs new record /
-  may need a record (hot year or upper range) / below record).
+- Summer 2027 status: from reports/data/risk_summer_2027.csv, in plain words for non-technical viewers:
+  On the watch list / Needs more power than ever / Might need more than ever (hot year or upper range) /
+  No new record needed / No forecast.
 Output: world/power_rows.csv
 Run:    .venv/Scripts/python scripts/build_world_data.py
 """
@@ -57,12 +58,12 @@ def main() -> None:
             return "No forecast"
         r = risk.loc[e]
         if bool(r.watch_list):
-            return "Watch list"
+            return "On the watch list"
         if r.risk == "needs new record":
-            return "Needs new record"
+            return "Needs more power than ever"
         if r.risk in ("needs record in a hot year", "within upper range"):
-            return "May need a record"
-        return "Below record"
+            return "Might need more than ever"
+        return "No new record needed"
 
     out = pd.DataFrame({
         "State": pm.entity, "Region": pm.entity.map(reg), "Period": fy.map(period),

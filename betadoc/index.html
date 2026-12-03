@@ -91,40 +91,41 @@
 
 <main>
 <div class="wrap hero">
-  <div class="kicker sans">Data science portfolio · energy analytics</div>
+  <div class="kicker sans">Data project · electricity in India</div>
   <h1>Will each Indian state have enough power next summer?</h1>
-  <p class="lede">Fourteen years of official monthly reports from India's Central Electricity Authority, turned into a
-  clean dataset, a tested forecast with honest uncertainty ranges, and a watch list for summer 2027.</p>
+  <p class="lede">I turned 165 monthly government reports into one clean dataset, a forecast that was tested against
+  what really happened, and a short list of states that could run short of power in summer 2027.</p>
   <div class="stats sans">
-    <div class="stat"><b>165</b><small>monthly CEA reports parsed, Jan 2013 – Oct 2026</small></div>
-    <div class="stat"><b>4.96% → 0.03%</b><small>national peak shortage, FY2014 → FY2025</small></div>
-    <div class="stat"><b>5.71%</b><small>average error, 6 months ahead (baseline 6.69%)</small></div>
-    <div class="stat"><b>13</b><small>watch-list states for summer 2027</small></div>
+    <div class="stat"><b>About 2×</b><small>power India needs at its busiest moment: 136 GW in 2013-14, a record 271 GW in May 2026</small></div>
+    <div class="stat"><b>4.96% → 0.03%</b><small>power needed at peak times but not delivered, 2013-14 → 2024-25: from about 5 in 100 to 3 in 10,000</small></div>
+    <div class="stat"><b>5.71%</b><small>average forecast error, 6 months ahead (a simple guess: 6.69%)</small></div>
+    <div class="stat"><b>13</b><small>states to watch in summer 2027</small></div>
   </div>
   <figure class="shot">
-    <img src="assets/shot1.png" alt="Dashboard overview: national peak demand rising from 133 GW to 271 GW while the average shortage falls to 0.03%" width="1400" height="900">
-    <figcaption class="sans">The live dashboard (Streamlit), India overview page. Real screenshot.</figcaption>
+    <img src="assets/shot1.png" alt="Dashboard start page: India needs about twice as much power as in 2013-14, power cuts at busy times fell from 4.96% to 0.03%, and 13 states could struggle in summer 2027" width="1400" height="900">
+    <figcaption class="sans">The dashboard's "Start here" page, with a word list on the left. Real screenshot.</figcaption>
   </figure>
 </div>
 
 <section><div class="wrap two">
   <div>
     <div class="kicker sans">The problem</div>
-    <h2>Demand keeps growing, and it follows the heat</h2>
-    <p>India's peak electricity demand rose from 136 GW in FY2014 to 250 GW in FY2025. Every summer, each state must
-    serve a higher peak than before. When supply falls short, someone loses power.</p>
-    <p class="muted">The data that answers "how much, where and when" exists, but only as one PDF per month, with
-    changing layouts, renamed states and a few reports that are wrong at the source.</p>
+    <h2>Demand keeps growing, and heat makes it spike</h2>
+    <p>Think of the power grid like a road: it must be wide enough for rush hour, not for an average day. At its
+    busiest moment, India needed 136 GW of power in 2013-14 and a record 271 GW in May 2026. Every summer, each
+    state must deliver more power than before. When it cannot, people get power cuts.</p>
+    <p class="muted">The numbers that answer "how much, where and when" are public, but locked in one PDF per month,
+    with changing layouts, renamed states and a few reports that are wrong at the source.</p>
   </div>
   <div>
-    <div class="kicker sans">What was built</div>
+    <div class="kicker sans">What I built</div>
     <h2>From 165 PDFs to a forecast you can check</h2>
     <ol class="steps sans">
-      <li>Download every monthly CEA report and 20 years of daily weather for 35 states</li>
-      <li>Parse the PDF tables, standardise names, recompute every shortage and cross-check CEA's own figure</li>
-      <li>Guard the data with 11 automated checks, each proven able to fail</li>
-      <li>Measure how demand follows heat, then forecast and test honestly on 2024–2026</li>
-      <li>Turn forecasts into a watch list, a dashboard and a one-page memo</li>
+      <li>Collected every monthly government report and 20 years of daily weather for 35 states</li>
+      <li>Read the tables out of the PDFs, fixed state names and re-checked every shortage figure</li>
+      <li>Added 11 automatic checks that stop bad data, and proved each one works by breaking the data on purpose</li>
+      <li>Measured how heat changes demand, then built a forecast and tested it on 2024–2026 as if the answers were unknown</li>
+      <li>Turned the results into a list of states to watch, a dashboard, a 3D view and a one-page memo</li>
     </ol>
   </div>
 </div></section>
@@ -133,29 +134,31 @@
   <div class="kicker sans">Findings</div>
   <h2>What the data says</h2>
   <div class="cards">
-    <div class="card"><div class="num">0.88</div><h3>Delhi follows the heat</h3>
-      <p class="muted">Correlation of Delhi's seasonal demand with cooling degree days. About +19% demand per extra
-      100 cooling degree days. 20 states peak in summer.</p></div>
-    <div class="card"><div class="num">5.71%</div><h3>A forecast that beats the baseline</h3>
-      <p class="muted">Average error six months ahead, against 6.69% for "last year × growth". Better in 29 of 34
-      states. Most of the gain is a growth correction; weather adds a smaller part.</p></div>
-    <div class="card"><div class="num">+2,144 MW</div><h3>Uttar Pradesh leads the watch list</h3>
-      <p class="muted">Its summer 2027 forecast is above the highest peak it has ever met (+3,520 MW in a hot year),
-      and it fell short by 620 MW recently.</p></div>
+    <div class="card"><div class="num">0.88</div><h3>In Delhi, hotter months need more power</h3>
+      <p class="muted">On a scale where 1 is a perfect link, Delhi's demand and the heat score 0.88: about 19% more
+      power for each extra 100 "cooling degree days" (a measure of how hot a month was). 20 states need the most
+      power in summer.</p></div>
+    <div class="card"><div class="num">5.71%</div><h3>A forecast that beats a simple guess</h3>
+      <p class="muted">Six months ahead, the forecast is off by 5.71% on average. "Last year plus the usual growth"
+      is off by 6.69%. The forecast wins in 29 of 34 states.</p></div>
+    <div class="card"><div class="num">+2,144 MW</div><h3>Uttar Pradesh tops the list</h3>
+      <p class="muted">Next summer it may need 2,144 MW more than it has ever been supplied (3,520 MW if the summer
+      is very hot), and it already ran short by 620 MW recently.</p></div>
   </div>
   <div class="gallery">
-    <img src="assets/shot3.png" alt="Forecast accuracy page: baseline 6.69%, model without weather 5.87%, model with typical weather 5.71%, oracle 5.61%" width="1400" height="900">
-    <img src="assets/shot4.png" alt="Summer 2027 watch list: Uttar Pradesh must find 2,144 MW above its record, 3,520 MW in a hot year" width="1400" height="900">
+    <img src="assets/shot3.png" alt="Forecast page: average error 6.69% for a simple guess, 5.87% for the forecast without weather, 5.71% with normal weather, 5.61% if the weather were known in advance" width="1400" height="900">
+    <img src="assets/shot4.png" alt="States to watch: Uttar Pradesh may need 2,144 MW more than ever before, 3,520 MW in a very hot summer" width="1400" height="900">
   </div>
-  <div class="note sans">Honesty notes: the 80% ranges contained the real value 88.4% of the time, so they are on the
-  wide side. A forecast above a state's record is not a shortage forecast (there is no capacity data). CEA's April 2021
-  report is wrong at the source and is excluded; September 2015 has no report.</div>
+  <div class="note sans">Honest limits: the forecast's likely ranges are a little too wide (the real value fell inside
+  the 80% range 88.4% of the time). Needing more power than ever is a warning sign, not a prediction of power cuts:
+  the reports do not show new power plants. The April 2021 report is wrong at the source and is left out; there is
+  no report for September 2015.</div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="kicker sans">Status</div>
+  <div class="kicker sans">For recruiters and engineers</div>
   <h2>What is built, and what is not yet</h2>
-  <p class="muted">Statuses come from the project's task tracker, where a task is ticked only after its acceptance test ran.</p>
+  <p class="muted">Statuses come from the project's task tracker, where a task is ticked only after its test ran.</p>
   <table class="sans">
     <thead><tr><th>Capability</th><th>Status</th><th>Evidence</th></tr></thead>
     <tbody>
@@ -165,23 +168,28 @@
       <tr><td>Weather features and heat analysis</td><td><span class="pill built">built</span></td><td>5,591 state-months with weather</td></tr>
       <tr><td>Backtested forecast with 80% / 95% ranges</td><td><span class="pill built">built</span></td><td>1,156 forecasts per horizon, Jan 2024 – Oct 2026</td></tr>
       <tr><td>Summer 2027 forecast and watch list</td><td><span class="pill built">built</span></td><td>all 35 states and UTs, typical and hot-year weather</td></tr>
-      <tr><td>Interactive dashboard (5 pages)</td><td><span class="pill built">built</span></td><td>browser walk with 0 console errors</td></tr>
+      <tr><td>SQL layer (DuckDB): 10 analyses</td><td><span class="pill built">built</span></td><td>10/10 queries match the Python results; 2/2 deliberate errors caught</td></tr>
+      <tr><td>Interactive dashboard (6 pages, plain language)</td><td><span class="pill built">built</span></td><td>every state page tested: 35/35 pass; 0 console errors</td></tr>
+      <tr><td>3D view</td><td><span class="pill built">built</span></td><td>smoke test OK, 35 clickable objects; 0 console errors</td></tr>
       <tr><td>One-page memo with machine-checked numbers</td><td><span class="pill built">built</span></td><td>full rebuild from PDFs passes; 12/12 numbers match</td></tr>
-      <tr><td>Project guide (Simplified Technical English)</td><td><span class="pill built">built</span></td><td>11 pages, style checker: 0 issues</td></tr>
-      <tr><td>Public code repository and hosted live demo</td><td><span class="pill roadmap">roadmap</span></td><td>the dashboard runs privately for now; demo on request</td></tr>
+      <tr><td>Project guide (Simplified Technical English)</td><td><span class="pill built">built</span></td><td>12 pages, style checker: 0 issues</td></tr>
+      <tr><td>One-page summary for non-technical readers</td><td><span class="pill built">built</span></td><td>16/16 numbers checked against the data</td></tr>
+      <tr><td>Code repository</td><td><span class="pill partial">partial</span></td><td>private GitHub repository; access on request</td></tr>
+      <tr><td>Hosted live dashboard</td><td><span class="pill roadmap">roadmap</span></td><td>the dashboard runs privately; live demo on request</td></tr>
     </tbody>
   </table>
 </div></section>
 
 <section class="cta"><div class="wrap">
   <div class="kicker sans">Try it</div>
-  <h2>Explore any state's history and its summer 2027 forecast</h2>
-  <p class="muted">The dashboard shown above is the real working product. It runs privately for now:
-  a live walkthrough of the dashboard and the code is available on request.</p>
-  <span class="btn" role="note">Live demo on request</span>
-  <a class="btn ghost" href="power-3d.html">Open the 3D view</a>
-  <p class="muted sans" style="margin-top:14px;font-size:.9em">The 3D view is public now: the 8 largest states as wind turbines,
-  the 5 grid regions as trucks, coloured by shortage (needs WebGL and an internet connection).</p>
+  <h2>Explore it yourself</h2>
+  <p class="muted">The 3D view is public: click the wind turbines (the 8 states that need the most power) and the
+  trucks (India's 5 regions); a short guide on the page explains the rest. The full dashboard runs privately, and a
+  live walkthrough is available on request.</p>
+  <a class="btn" href="power-3d.html">Open the 3D view</a>
+  <a class="btn ghost" href="assets/power-demand-india-summary.pdf">Read the one-page summary (PDF)</a>
+  <p class="muted sans" style="margin-top:14px;font-size:.9em">Live dashboard demo on request. The 3D view needs
+  WebGL and an internet connection.</p>
 </div></section>
 </main>
 

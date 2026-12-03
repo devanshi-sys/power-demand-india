@@ -6,8 +6,8 @@ Every number below comes from `reports/data/*.csv` (checked with `scripts/run_al
 ---
 
 **[0:00] Hook.**
-In May 2024, India's peak power demand hit a record: 249,856 megawatts. Every state has to plan for its summer
-peak months ahead. So the question I asked was simple: will each Indian state have enough power next summer?
+In May 2026, India's peak power demand reached a record 270,832 megawatts, about twice its peak in 2013-14.
+Every state has to plan for its summer peak months ahead. So the question I asked was simple: will each Indian state have enough power next summer?
 
 **[0:20] The data.**
 The answer is hidden in PDFs. Every month, the Central Electricity Authority publishes each state's peak demand
@@ -41,7 +41,7 @@ short by at least 1% of peak in the last three years. Uttar Pradesh needs 2,144 
 3,520 MW in a hot year. Haryana needs 763 MW above its record.
 
 **[2:35] What I delivered.**
-A dashboard with five pages, a one-page memo, a project guide, and a public 3D view. One command rebuilds
+A dashboard with six pages, a one-page memo, a project guide, and a public 3D view. One command rebuilds
 everything from the raw PDFs and checks that the 12 headline numbers in the memo and README still match the data.
 
 **[2:50] Close.**

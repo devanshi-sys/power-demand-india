@@ -151,7 +151,11 @@ scripts/build_db.py       load the clean tables into DuckDB (data/power.duckdb) 
 scripts/sql_check.py      every sql/*.sql query = its pandas result; corruptions must be caught
 sql/                      the analyses in SQL (see "SQL layer")
 scripts/run_all.py        rebuild everything + check every headline number in memo/README
-dashboard/app.py          Streamlit dashboard (5 pages, CSV downloads, 'Show SQL'; optional DEMO_PIN access gate)
+dashboard/app.py          Streamlit dashboard, plain language first (6 pages incl. 'Start here', word list,
+                          'What this means' notes, CSV downloads, method + SQL in 'For analysts'; optional DEMO_PIN)
+scripts/build_world_data.py + scripts/build_world_page.py   3D view (world/power-3d.html, copied to betadoc/)
+                          with a 'How to read this scene' panel; needs the data-world-3d skill (not in git)
+reports/plain_explainer.md one-page summary for non-technical readers (PDF via scripts/make_guide_pdf.py)
 scripts/test_dashboard.py AppTest of every state page; chart-title numbers checked against their sources
 betadoc/index.html        public-facing story page with real dashboard screenshots
 scripts/make_guide_pdf.py renders reports/project_guide_ste.md to PDF
