@@ -1,0 +1,13 @@
+summer,rule,states,flagged,real_shortfalls,hits,precision_pct,recall_pct,base_rate_pct
+2024,flagged,34,14,2,2,14.3,100.0,5.9
+2024,ran_short,34,20,2,2,10.0,100.0,5.9
+2024,needs_record,34,22,2,2,9.1,100.0,5.9
+2025,flagged,34,11,6,2,18.2,33.3,17.6
+2025,ran_short,34,25,6,5,20.0,83.3,17.6
+2025,needs_record,34,16,6,3,18.8,50.0,17.6
+2026,flagged,34,15,7,4,26.7,57.1,20.6
+2026,ran_short,34,24,7,6,25.0,85.7,20.6
+2026,needs_record,34,20,7,5,25.0,71.4,20.6
+all,flagged,102,40,15,8,20.0,53.3,14.7
+all,ran_short,102,69,15,13,18.8,86.7,14.7
+all,needs_record,102,58,15,10,17.2,66.7,14.7

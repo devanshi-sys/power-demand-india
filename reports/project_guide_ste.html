@@ -774,8 +774,8 @@ A test on 3 December 2026 used a new, empty environment. The installation from <
 </tr>
 <tr>
 <td>P6 Shortage analysis</td>
-<td>Shortage by state, risk next summer, SQL layer</td>
-<td>3 of 3</td>
+<td>Shortage by state, risk next summer, SQL layer, test of the watch list</td>
+<td>4 of 4</td>
 </tr>
 <tr>
 <td>P7 Presentation</td>
@@ -785,15 +785,15 @@ A test on 3 December 2026 used a new, empty environment. The installation from <
 <tr>
 <td>P8 Publish and pitch</td>
 <td>GitHub, pitch, betadoc site, publication</td>
-<td>1 of 4</td>
+<td>2 of 4</td>
 </tr>
 </tbody>
 </table>
-<p>Total: 27 of 30 tasks done (90%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.</p>
+<p>Total: 29 of 31 tasks done (94%). Two tasks have only partial completion. The owner did not practise the pitch yet. The dashboard is not public.</p>
 <h2>16. Open tasks</h2>
 <ol>
 <li>Practise the 3-minute pitch. Make sure that it takes less than 3 minutes 30 seconds (owner).</li>
-<li>Decide if the GitHub repository becomes public (owner). The private repository is https://github.com/devanshi-sys/power-demand-india.</li>
+<li>The GitHub repository is public since 3 December 2026: https://github.com/devanshi-sys/power-demand-india.</li>
 <li>Decide if the dashboard becomes public with a PIN (owner).</li>
 </ol>
 <p>The full rebuild with <code>scripts/run_all.py</code> passed on 1 December 2026. All 12 checked numbers agree. The rebuild also makes the DuckDB database and runs the SQL check.</p>
@@ -833,7 +833,7 @@ The owner does the improvement work. Claude gives the steps and examines each re
 <td>4</td>
 <td>No test of the watch-list rule on past summers</td>
 <td>The rule is the main business result</td>
-<td>Next: <code>scripts/backtest_watchlist.py</code></td>
+<td>Done: <code>scripts/backtest_watchlist.py</code></td>
 </tr>
 <tr>
 <td>5</td>
@@ -863,7 +863,7 @@ The owner does the improvement work. Claude gives the steps and examines each re
 <td>9</td>
 <td>Repository and dashboard are private</td>
 <td>Recruiters cannot see the work</td>
-<td>Owner decision</td>
+<td>Repository: done, public on 3 December 2026. Dashboard: open</td>
 </tr>
 <tr>
 <td>10</td>
@@ -898,6 +898,7 @@ The owner does the improvement work. Claude gives the steps and examines each re
 </tbody>
 </table>
 <p>Step 4 applies the watch-list rule as of October 2023, 2024 and 2025. It uses only the data from before each date. It then compares the result with the real shortfalls in the next April to June.</p>
+<p>The test has 102 results for a state in a summer. 15 of them had a real shortfall. The watch list marked 40 and found 8 of the 15. Only 20.0% of its marks were correct. The rule "short in the last 3 years" found 13 of the 15. Thus a recent shortfall is the better warning sign. The sample is small.</p>
 <h2>17. Main terms (glossary)</h2>
 <h3>Power terms</h3>
 <table>

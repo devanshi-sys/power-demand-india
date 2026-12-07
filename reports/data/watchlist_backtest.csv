@@ -1,0 +1,103 @@
+summer,entity,record_mw,worst_shortfall_mw,forecast_mw,real_peak_mw,real_shortfall_mw,needs_record,ran_short,flagged,real_shortfall,real_new_record
+2024,Andaman & Nicobar,62.0,4.0,68.921781314745,70.0,6.0,True,True,True,True,True
+2024,Andhra Pradesh,13162.0,874.0,13866.937095222043,13712.0,0.0,True,True,True,False,True
+2024,Arunachal Pradesh,168.0,35.0,166.69156693326482,198.0,1.0,False,True,False,False,True
+2024,Assam,2413.0,263.0,2433.282615686528,2405.0,6.0,True,True,True,False,False
+2024,Bihar,7704.0,1221.0,7032.124656834631,7604.0,19.0,False,True,False,False,False
+2024,Chandigarh,431.0,0.0,413.72707355489115,449.0,0.0,False,False,False,False,True
+2024,Chhattisgarh,5832.0,54.0,6039.791199676598,6367.0,20.0,True,False,False,False,True
+2024,Dadra & Nagar Haveli and Daman & Diu,1327.0,5.0,1357.7043629131595,1353.0,0.0,True,False,False,False,True
+2024,Delhi,7695.0,97.0,7920.537111591469,8656.0,0.0,True,True,True,False,True
+2024,Goa,776.0,5.0,823.4260150122605,803.0,0.0,True,False,False,False,True
+2024,Gujarat,24544.0,313.0,23852.147405341384,25588.0,17.0,False,True,False,False,True
+2024,Haryana,12844.0,0.0,12919.567353495502,14469.0,0.0,True,False,False,False,True
+2024,Himachal Pradesh,2071.0,15.0,1856.0992356540198,1919.0,0.0,False,False,False,False,False
+2024,Jammu & Kashmir and Ladakh,3044.0,608.0,2883.200164322731,2924.0,0.0,False,True,False,False,False
+2024,Jharkhand,2077.0,493.0,2198.400265782131,2295.0,3.0,True,True,True,False,True
+2024,Karnataka,16950.0,34.0,18442.41065925517,17015.0,30.0,True,False,False,False,True
+2024,Kerala,5010.0,329.0,5043.516926613412,5904.0,273.0,True,True,True,True,True
+2024,Madhya Pradesh,17238.0,159.0,16905.150009698053,14309.0,0.0,False,False,False,False,False
+2024,Maharashtra,28846.0,2089.0,29322.887714898152,28924.0,0.0,True,True,True,False,True
+2024,Manipur,258.0,29.0,241.43375958680238,227.0,0.0,False,True,False,False,False
+2024,Meghalaya,408.0,2.0,374.5989069565075,409.0,2.0,False,False,False,False,True
+2024,Mizoram,159.0,13.0,136.83164323053737,130.0,0.0,False,True,False,False,False
+2024,Nagaland,174.0,20.0,175.70977683803045,184.0,0.0,True,True,True,False,True
+2024,Odisha,6443.0,175.0,6822.242845491933,6905.0,7.0,True,True,True,False,True
+2024,Puducherry,524.0,3.0,550.7383380488202,549.0,0.0,True,False,False,False,True
+2024,Punjab,15293.0,125.0,16919.59441763426,16058.0,0.0,True,False,False,False,True
+2024,Rajasthan,17840.0,196.0,18915.854388549436,17774.0,0.0,True,True,True,False,False
+2024,Sikkim,133.0,1.0,113.47459884202496,111.0,0.0,False,False,False,False,False
+2024,Tamil Nadu,19045.0,110.0,19814.769421741716,20784.0,3.0,True,False,False,False,True
+2024,Telangana,15497.0,616.0,15823.473617911373,13916.0,32.0,True,True,True,False,False
+2024,Tripura,362.0,2.0,357.2178291276193,386.0,0.0,False,False,False,False,True
+2024,Uttar Pradesh,28284.0,780.0,29725.7368715487,30618.0,0.0,True,True,True,False,True
+2024,Uttarakhand,2594.0,150.0,2646.3483224200622,2863.0,0.0,True,True,True,False,True
+2024,West Bengal,11626.0,225.0,11815.884981462137,12645.0,5.0,True,True,True,False,True
+2025,Andaman & Nicobar,65.0,9.0,80.91396170567987,71.0,6.0,True,True,True,True,True
+2025,Andhra Pradesh,13712.0,874.0,14656.29414767646,13121.0,4.0,True,True,True,False,False
+2025,Arunachal Pradesh,198.0,35.0,191.351948478939,192.0,0.0,False,True,False,False,False
+2025,Assam,2687.0,90.0,2521.3552889629464,2717.0,30.0,False,True,False,True,True
+2025,Bihar,7888.0,1221.0,8035.829228319053,8373.0,270.0,True,True,True,True,True
+2025,Chandigarh,449.0,0.0,408.22118059608147,460.0,0.0,False,False,False,False,True
+2025,Chhattisgarh,6347.0,98.0,6974.862002203203,6819.0,4.0,True,True,True,False,True
+2025,Dadra & Nagar Haveli and Daman & Diu,1390.0,5.0,1402.2799527842542,1406.0,0.0,True,False,False,False,True
+2025,Delhi,8656.0,97.0,8397.065418554897,8442.0,0.0,False,True,False,False,False
+2025,Goa,803.0,5.0,847.2946273701947,864.0,3.0,True,False,False,False,True
+2025,Gujarat,25588.0,313.0,25441.95937909878,26457.0,18.0,False,True,False,False,True
+2025,Haryana,14662.0,1450.0,14443.199944324966,13600.0,0.0,False,True,False,False,False
+2025,Himachal Pradesh,2181.0,13.0,1931.368504576421,1943.0,0.0,False,False,False,False,False
+2025,Jammu & Kashmir and Ladakh,3133.0,310.0,2994.8453404181837,2906.0,0.0,False,True,False,False,False
+2025,Jharkhand,2292.0,493.0,2444.934512248965,2261.0,7.0,True,True,True,False,False
+2025,Karnataka,17212.0,116.0,17126.09178518854,17351.0,28.0,False,False,False,False,True
+2025,Kerala,5797.0,329.0,5916.260136201434,5185.0,13.0,True,True,True,False,False
+2025,Madhya Pradesh,17819.0,435.0,15544.947947954355,14527.0,41.0,False,True,False,False,False
+2025,Maharashtra,28969.0,3182.0,29251.300019267426,30659.0,0.0,True,True,True,False,True
+2025,Manipur,258.0,17.0,262.68075439872433,248.0,0.0,True,True,True,False,False
+2025,Meghalaya,408.0,20.0,372.20371509639523,340.0,1.0,False,True,False,False,False
+2025,Mizoram,162.0,13.0,137.9640782519094,139.0,1.0,False,True,False,False,False
+2025,Nagaland,188.0,20.0,187.0159417809004,202.0,11.0,False,True,False,True,True
+2025,Odisha,6905.0,175.0,7244.724380406675,6936.0,9.0,True,True,True,False,True
+2025,Puducherry,549.0,3.0,573.5750592029727,560.0,8.0,True,False,False,True,True
+2025,Punjab,16058.0,125.0,16303.063559874263,16428.0,0.0,True,False,False,False,True
+2025,Rajasthan,18128.0,196.0,18313.8841120683,18509.0,0.0,True,True,True,False,True
+2025,Sikkim,133.0,1.0,114.33140091908527,104.0,0.0,False,False,False,False,False
+2025,Tamil Nadu,20784.0,90.0,21621.405777467313,19864.0,11.0,True,False,False,False,False
+2025,Telangana,15622.0,616.0,15505.568478614437,14925.0,6.0,False,True,False,False,False
+2025,Tripura,386.0,4.0,385.5211952533835,366.0,1.0,False,True,False,False,False
+2025,Uttar Pradesh,30618.0,780.0,30493.968733814618,31486.0,0.0,False,True,False,False,True
+2025,Uttarakhand,2863.0,230.0,2854.1793818826673,2910.0,155.0,False,True,False,True,True
+2025,West Bengal,12640.0,225.0,12904.806953895102,13108.0,0.0,True,True,True,False,True
+2026,Andaman & Nicobar,66.0,12.0,73.04415682852282,73.0,6.0,True,True,True,True,True
+2026,Andhra Pradesh,13712.0,874.0,13822.78830397121,15019.0,5.0,True,True,True,False,True
+2026,Arunachal Pradesh,223.0,27.0,192.49029793879748,202.0,0.0,False,True,False,False,False
+2026,Assam,2812.0,125.0,2792.0088205968837,2683.0,28.0,False,True,False,False,False
+2026,Bihar,8594.0,1221.0,8918.946211324392,9068.0,151.0,True,True,True,True,True
+2026,Chandigarh,460.0,0.0,479.8545877717344,456.0,0.0,True,False,False,False,False
+2026,Chhattisgarh,6819.0,98.0,7080.851303125244,7083.0,5.0,True,True,True,False,True
+2026,Dadra & Nagar Haveli and Daman & Diu,1411.0,2.0,1456.0623513896148,1427.0,0.0,True,False,False,False,True
+2026,Delhi,8656.0,97.0,8995.979729912844,8748.0,0.0,True,True,True,False,True
+2026,Goa,864.0,5.0,907.5184021159083,891.0,0.0,True,False,False,False,True
+2026,Gujarat,26457.0,285.0,28739.61133695692,28853.0,37.0,True,True,True,False,True
+2026,Haryana,14662.0,1450.0,14723.905133135266,15558.0,0.0,True,True,True,False,True
+2026,Himachal Pradesh,2273.0,0.0,2021.0273877042846,1913.0,0.0,False,False,False,False,False
+2026,Jammu & Kashmir and Ladakh,3157.0,400.0,2976.272752325686,3063.0,71.0,False,True,False,True,False
+2026,Jharkhand,2323.0,493.0,2470.685880920706,2589.0,0.0,True,True,True,False,True
+2026,Karnataka,18395.0,116.0,18229.562795049587,18488.0,13.0,False,False,False,False,True
+2026,Kerala,5797.0,329.0,5369.119241346268,6488.0,310.0,False,True,False,True,True
+2026,Madhya Pradesh,19183.0,435.0,16372.443225781342,15519.0,27.0,False,True,False,False,False
+2026,Maharashtra,30675.0,3506.0,30604.14673836538,32430.0,113.0,False,True,False,False,True
+2026,Manipur,269.0,17.0,270.197505434821,264.0,0.0,True,True,True,False,False
+2026,Meghalaya,408.0,20.0,354.3622025478706,368.0,1.0,False,True,False,False,False
+2026,Mizoram,168.0,0.0,148.01078157645495,155.0,0.0,False,False,False,False,False
+2026,Nagaland,193.0,12.0,211.38228452361477,204.0,0.0,True,True,True,False,True
+2026,Odisha,7129.0,175.0,7325.500033086271,8829.0,6.0,True,True,True,False,True
+2026,Puducherry,559.0,4.0,581.7139578044571,584.0,5.0,True,False,False,False,True
+2026,Punjab,16670.0,100.0,17066.10556155712,17672.0,655.0,True,False,False,True,True
+2026,Rajasthan,19165.0,196.0,20518.150722240498,17672.0,0.0,True,True,True,False,False
+2026,Sikkim,138.0,1.0,109.14211354655068,118.0,0.0,False,False,False,False,False
+2026,Tamil Nadu,20784.0,90.0,20119.669619262844,21000.0,0.0,False,False,False,False,True
+2026,Telangana,17162.0,616.0,16291.77902733458,17005.0,11.0,False,True,False,False,False
+2026,Tripura,386.0,4.0,383.48171343334604,366.0,0.0,False,True,False,False,False
+2026,Uttar Pradesh,31486.0,780.0,34783.56960089211,33197.0,524.0,True,True,True,True,True
+2026,Uttarakhand,2910.0,230.0,3061.224779055333,3078.0,155.0,True,True,True,True,True
+2026,West Bengal,13108.0,225.0,13692.559633055906,13570.0,77.0,True,True,True,False,True

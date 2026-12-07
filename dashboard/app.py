@@ -69,8 +69,14 @@ def _run_sql(name: str, db_mtime: float) -> pd.DataFrame:
 
 
 def sql(name: str):
-    """Result of sql/<name> on data/power.duckdb, or None when the database has not been built."""
-    return _run_sql(name, DB.stat().st_mtime) if DB.exists() else None
+    """Result of sql/<name> on data/power.duckdb, or None when the database cannot be built."""
+    if not DB.exists():   # a fresh clone or hosted copy has no database file (it is git-ignored): build it once
+        try:
+            from build_db import build
+            build()
+        except Exception:
+            return None
+    return _run_sql(name, DB.stat().st_mtime)
 
 
 def means(text: str) -> None:

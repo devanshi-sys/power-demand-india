@@ -1,11 +1,11 @@
 {
   "_generated": "by plan.py from power-demand.db; do not edit (change state with plan.py)",
   "arc": "Power Demand India",
-  "updated": "2026-12-02T00:28:34",
+  "updated": "2026-12-07T10:27:10",
   "progress": {
-    "done": 27,
-    "total": 30,
-    "percent": 90
+    "done": 29,
+    "total": 31,
+    "percent": 94
   },
   "phases": [
     {
@@ -60,8 +60,8 @@
       "id": "P6",
       "title": "Shortage analysis",
       "state": "done",
-      "done": 3,
-      "total": 3,
+      "done": 4,
+      "total": 4,
       "percent": 100
     },
     {
@@ -76,9 +76,9 @@
       "id": "P8",
       "title": "Publish and pitch",
       "state": "part",
-      "done": 1,
+      "done": 2,
       "total": 4,
-      "percent": 25
+      "percent": 50
     }
   ],
   "components": {
@@ -124,7 +124,7 @@
     },
     "publish": {
       "state": "progress",
-      "done": 1,
+      "done": 2,
       "total": 3
     },
     "quality": {
@@ -134,8 +134,8 @@
     },
     "shortage": {
       "state": "done",
-      "done": 2,
-      "total": 2
+      "done": 3,
+      "total": 3
     },
     "sources": {
       "state": "done",
@@ -703,6 +703,29 @@
       ]
     },
     {
+      "id": "P6.1.4",
+      "parent": "P6.1",
+      "title": "Watch-list rule backtested on past summers (2024-2026)",
+      "acceptance": "scripts/backtest_watchlist.py applies the rule as of Oct 2023/2024/2025 with only data known then (h=6 typical backtest forecasts, record and 3-FY shortfall history up to the cutoff), compares with real Apr-Jun shortfalls >= 1% of the old record, reports precision and recall against single-condition rules and the base rate; result written to README whatever it shows",
+      "component": "shortage",
+      "status": "done",
+      "updated": "2026-12-07T10:27:10",
+      "done_at": "2026-12-07T10:27:10",
+      "leaf": true,
+      "notes": [
+        {
+          "at": "2026-12-07T10:27:10",
+          "kind": "evidence",
+          "text": "backtest_watchlist.py run 2026-12-07: 3 summers x 34 states = 102 state-summers, 15 real shortfalls (base rate 14.7%); watch list 40 flagged, 8 hits, precision 20.0%, recall 53.3%; ran_short alone 69/13, 18.8%/86.7%; needs_record alone 58/10, 17.2%/66.7%. Spot check: Uttar Pradesh 2026 record 31,486 MW as of Oct 2025, real shortfall 524 MW >= 1% -> hit. Limit: no hot-year forecast in the backtest (stricter rule); 15 events is a small sample."
+        },
+        {
+          "at": "2026-12-07T10:27:10",
+          "kind": "note",
+          "text": "Finding: the combined watch-list rule adds little precision over 'ran short in the last 3 years' alone and misses about half of real shortfalls. Recommendation for the owner (not applied): consider widening the 2027 watch list to recent shortfall alone, or ranking by it."
+        }
+      ]
+    },
+    {
       "id": "P7",
       "parent": "",
       "title": "Presentation",
@@ -874,9 +897,9 @@
       "title": "[human] GitHub repository published",
       "acceptance": "owner approves the account; repo pushed without raw PDFs or the venv; link opens logged out",
       "component": "publish",
-      "status": "part",
-      "updated": "2026-12-01T23:05:53",
-      "done_at": null,
+      "status": "done",
+      "updated": "2026-12-03T17:44:49",
+      "done_at": "2026-12-03T17:44:49",
       "leaf": true,
       "notes": [
         {
@@ -888,6 +911,11 @@
           "at": "2026-12-01T23:05:53",
           "kind": "note",
           "text": "Owner chose a PRIVATE repo. The acceptance clause 'link opens logged out' is not met and is not loosened: tick it when the owner makes the repo public (gh repo edit --visibility public) and a logged-out GET returns 200."
+        },
+        {
+          "at": "2026-12-03T17:44:49",
+          "kind": "evidence",
+          "text": "Owner chose 'make public as it is' on 2026-12-03 after a history scan: 10 commits, no secrets (token/key/PIN patterns), no .env/.venv/.vercel/raw CEA PDFs/duckdb ever committed; gh repo edit --visibility public -> PUBLIC; logged-out GET https://github.com/devanshi-sys/power-demand-india -> 200, raw README -> 200. Known and accepted: 5 older commits show the owner's Gmail."
         }
       ]
     },

@@ -104,6 +104,22 @@ list**: states that need a new record **and** already failed to meet demand by â
 | Bihar, Jharkhand, Uttarakhand, Kerala, Chhattisgarh       | +52 to +301 MW                      | 1â€“8% of peak           |
 | Puducherry, Manipur, Nagaland, Andaman & Nicobar, Tripura | small UTs and NE states             |                        |
 
+## Does the watch-list rule work? (backtest)
+
+`scripts/backtest_watchlist.py` applies the watch-list rule as of October 2023, 2024 and 2025, using only data known
+then (6-months-ahead forecasts from the rolling backtest, typical weather), and compares it with the real April-June
+shortfalls (worst month >= 1% of the old record). 102 state-summers, 15 real shortfalls, base rate 14.7%:
+
+| Rule | Flagged | Hits | Precision | Recall |
+|---|---|---|---|---|
+| Watch list (needs a record AND ran short) | 40 | 8 | 20.0% | 53.3% |
+| Ran short in the last 3 years, alone | 69 | 13 | 18.8% | 86.7% |
+| Needs a new record, alone | 58 | 10 | 17.2% | 66.7% |
+
+The watch list is only a little better than chance (20.0% vs 14.7%) and misses about half the real shortfalls; a state
+that ran short recently is the stronger warning sign. 15 events is a small sample, and the backtest has no hot-year
+forecast, so it tests a stricter version of the 2027 rule. Outputs: `reports/data/watchlist_backtest*.csv`.
+
 ## SQL layer (DuckDB)
 
 `scripts/build_db.py` loads the clean tables into `data/power.duckdb`: `peak_monthly`, `features_monthly`,

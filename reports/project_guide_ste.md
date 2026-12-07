@@ -371,16 +371,16 @@ The phasedoc is the tracking page of the project at http://127.0.0.1:6804. Each 
 | P3 Data quality | Automated checks, gaps and breaks | 2 of 2 |
 | P4 Features | Weather features, weather effect | 2 of 2 |
 | P5 Forecasting | Baseline, model, ranges, next summer | 4 of 4 |
-| P6 Shortage analysis | Shortage by state, risk next summer, SQL layer | 3 of 3 |
+| P6 Shortage analysis | Shortage by state, risk next summer, SQL layer, test of the watch list | 4 of 4 |
 | P7 Presentation | Dashboard, guide, memo, 3D view, dashboard update, simple-language pages | 6 of 6 |
-| P8 Publish and pitch | GitHub, pitch, betadoc site, publication | 1 of 4 |
+| P8 Publish and pitch | GitHub, pitch, betadoc site, publication | 2 of 4 |
 
-Total: 27 of 30 tasks done (90%). Three tasks have only partial completion. The GitHub repository is private. The owner did not practise the pitch yet. The dashboard is not public.
+Total: 29 of 31 tasks done (94%). Two tasks have only partial completion. The owner did not practise the pitch yet. The dashboard is not public.
 
 ## 16. Open tasks
 
 1. Practise the 3-minute pitch. Make sure that it takes less than 3 minutes 30 seconds (owner).
-2. Decide if the GitHub repository becomes public (owner). The private repository is https://github.com/devanshi-sys/power-demand-india.
+2. The GitHub repository is public since 3 December 2026: https://github.com/devanshi-sys/power-demand-india.
 3. Decide if the dashboard becomes public with a PIN (owner).
 
 The full rebuild with `scripts/run_all.py` passed on 1 December 2026. All 12 checked numbers agree. The rebuild also makes the DuckDB database and runs the SQL check.
@@ -397,12 +397,12 @@ The owner does the improvement work. Claude gives the steps and examines each re
 | 1 | Changes not in GitHub | The live site was newer than the repository | Done: commit `37ac3a6` |
 | 2 | No fixed package versions | A new package version can stop the code | Done: `requirements.txt`, commit `6504cbd` |
 | 3 | 3D build needs a skill that is not in the repository | A reader cannot make the 3D page again | Done: README note, commit `57bcd91` |
-| 4 | No test of the watch-list rule on past summers | The rule is the main business result | Next: `scripts/backtest_watchlist.py` |
+| 4 | No test of the watch-list rule on past summers | The rule is the main business result | Done: `scripts/backtest_watchlist.py` |
 | 5 | Forecast ranges are too wide | 88.4% of values are in the 80% range | Open |
 | 6 | Only one type of forecast model | Data science jobs expect a standard model for comparison | Open |
 | 7 | No business cost of the gaps | Business analyst jobs expect business results | Open |
 | 8 | No automatic tests on each change | Errors can go into the repository | Open |
-| 9 | Repository and dashboard are private | Recruiters cannot see the work | Owner decision |
+| 9 | Repository and dashboard are private | Recruiters cannot see the work | Repository: done, public on 3 December 2026. Dashboard: open |
 | 10 | No data on power plant capacity | The project cannot forecast real shortages | Open, large |
 | 11 | Monthly data only | The data does not show the hour of the peak | Open, large |
 | 12 | No monthly data update | The data stops at October 2026 | Open |
@@ -410,6 +410,8 @@ The owner does the improvement work. Claude gives the steps and examines each re
 | 14 | Pitch not practised | The pitch is not ready for an interview | Owner |
 
 Step 4 applies the watch-list rule as of October 2023, 2024 and 2025. It uses only the data from before each date. It then compares the result with the real shortfalls in the next April to June.
+
+The test has 102 results for a state in a summer. 15 of them had a real shortfall. The watch list marked 40 and found 8 of the 15. Only 20.0% of its marks were correct. The rule "short in the last 3 years" found 13 of the 15. Thus a recent shortfall is the better warning sign. The sample is small.
 
 ## 17. Main terms (glossary)
 

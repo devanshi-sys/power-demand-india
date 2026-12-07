@@ -22,7 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "reports" / "data"
 STEPS = ["parse_cea.py", "clean_cea.py", "check_data.py", "mutation_test.py", "build_features.py",
-         "weather_effect.py", "forecast.py", "shortage.py", "build_db.py", "sql_check.py"]
+         "weather_effect.py", "forecast.py", "shortage.py", "backtest_watchlist.py", "build_db.py", "sql_check.py"]
 
 
 def facts() -> list[tuple[str, str]]:
